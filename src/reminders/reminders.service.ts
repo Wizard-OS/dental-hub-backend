@@ -10,6 +10,7 @@ import { Repository } from 'typeorm';
 
 import { Appointment } from '../appointments/entities/appointment.entity';
 import { apiMessage } from '../common/i18n/api-message';
+import { NotificationChannel } from '../common/interfaces/notification-channel.enum';
 import { MessageTemplate } from '../message-templates/entities/message-template.entity';
 
 import { CreateReminderDto } from './dto/create-reminder.dto';
@@ -32,6 +33,8 @@ export class RemindersService {
   ) {}
 
   async create(clinicId: string, dto: CreateReminderDto) {
+    const type = this.resolveType(dto.channel, dto.type);
+
     await this.assertAppointmentInClinic(dto.appointmentId, clinicId);
 
     if (dto.templateId) {
@@ -41,7 +44,7 @@ export class RemindersService {
     const reminder = this.reminderRepository.create({
       ...dto,
       scheduledAt: new Date(dto.scheduledAt),
-      type: dto.type ?? ReminderType.EMAIL,
+      type,
       status: dto.status ?? ReminderStatus.SCHEDULED,
       sentAt: null,
       error: null,
@@ -92,7 +95,9 @@ export class RemindersService {
       await this.assertTemplateInClinic(dto.templateId, clinicId);
     }
 
-    Object.assign(reminder, dto);
+    const type = this.resolveType(dto.channel ?? reminder.channel, dto.type);
+
+    Object.assign(reminder, dto, { type });
 
     if (dto.scheduledAt) {
       reminder.scheduledAt = new Date(dto.scheduledAt);
@@ -114,6 +119,24 @@ export class RemindersService {
     return {
       message: apiMessage('api.messages.reminder_cancelled', { id: id }),
     };
+  }
+
+  private resolveType(
+    channel: NotificationChannel,
+    type?: ReminderType,
+  ): ReminderType {
+    const expected = {
+      [NotificationChannel.EMAIL]: ReminderType.EMAIL,
+      [NotificationChannel.SMS]: ReminderType.SMS,
+      [NotificationChannel.WHATSAPP]: ReminderType.WHATSAPP,
+      [NotificationChannel.PUSH_NOTIFICATION]: ReminderType.PUSH_NOTIFICATION,
+    }[channel];
+
+    if (type != null && type !== expected) {
+      throw new BadRequestException('Reminder type must match its channel');
+    }
+
+    return expected;
   }
 
   private async assertAppointmentInClinic(

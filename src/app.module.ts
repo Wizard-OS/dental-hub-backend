@@ -16,6 +16,7 @@ import { AuthModule } from './auth/auth.module';
 import { BackofficeModule } from './backoffice/backoffice.module';
 import { BillingModule } from './billing/billing.module';
 import { ClinicMembershipsModule } from './clinic-memberships/clinic-memberships.module';
+import { ClinicalMessagingModule } from './clinical-messaging/clinical-messaging.module';
 import { ClinicalNotesModule } from './clinical-notes/clinical-notes.module';
 import { ClinicalRecordsModule } from './clinical-records/clinical-records.module';
 import { ClinicsModule } from './clinics/clinics.module';
@@ -89,6 +90,7 @@ import { UserSessionsModule } from './user-sessions/user-sessions.module';
     PaymentsModule,
     ExpensesModule,
     MessageTemplatesModule,
+    ClinicalMessagingModule,
     OutboundMessagesModule,
     TreatmentsModule,
     ClinicalRecordsModule,

@@ -283,6 +283,31 @@
       "key": "revisionId",
       "value": "",
       "type": "string"
+    },
+    {
+      "key": "notificationsId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "channel",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "messageCategoriesId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "provider",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "conversationsId",
+      "value": "",
+      "type": "string"
     }
   ],
   "item": [
@@ -1339,7 +1364,7 @@
             "description": "Crear plantilla de mensaje",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"clinicId\": \"{{clinicId}}\",\n  \"channel\": \"email\",\n  \"name\": \"Recordatorio de cita\",\n  \"body\": \"Estimado {{nombre}}, le recordamos su cita...\",\n  \"status\": \"active\"\n}",
+              "raw": "{\n  \"clinicId\": \"{{clinicId}}\",\n  \"categoryId\": \"{{categoryId}}\",\n  \"channel\": \"email\",\n  \"name\": \"Recordatorio de cita\",\n  \"body\": \"Estimado {{nombre}}, le recordamos su cita...\",\n  \"status\": \"active\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2434,6 +2459,321 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"clinicId\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n  \"userId\": \"f1e2d3c4-b5a6-7890-abcd-ef1234567890\",\n  \"role\": \"odontologist\",\n  \"permissionsJson\": {\n    \"canManagePatients\": true,\n    \"canViewPatientContact\": true,\n    \"canManageClinical\": true,\n    \"canManageSchedule\": true\n  },\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clinical Contact Preferences",
+      "item": [
+        {
+          "name": "GET /messenger/patients/{patientId}/preferences",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messenger/patients/{{patientId}}/preferences",
+              "host": ["{{baseUrl}}"],
+              "path": ["messenger", "patients", "{{patientId}}", "preferences"]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "PUT /messenger/patients/{patientId}/preferences/{channel}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messenger/patients/{{patientId}}/preferences/{{channel}}",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "messenger",
+                "patients",
+                "{{patientId}}",
+                "preferences",
+                "{{channel}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"consent\": \"opted_in\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clinical Conversations",
+      "item": [
+        {
+          "name": "GET /messenger/conversations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messenger/conversations?limit=10&offset=0&unmatched=true&patientId={{patientId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["messenger", "conversations"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "disabled": true
+                },
+                {
+                  "key": "unmatched",
+                  "value": "true",
+                  "disabled": true
+                },
+                {
+                  "key": "patientId",
+                  "value": "{{patientId}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "GET /messenger/conversations/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messenger/conversations/{{conversationsId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["messenger", "conversations", "{{conversationsId}}"]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "GET /messenger/conversations/{id}/messages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messenger/conversations/{{conversationsId}}/messages?limit=10&offset=0",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "messenger",
+                "conversations",
+                "{{conversationsId}}",
+                "messages"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "PATCH /messenger/conversations/{id}/patient",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messenger/conversations/{{conversationsId}}/patient",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "messenger",
+                "conversations",
+                "{{conversationsId}}",
+                "patient"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"{{patientId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST /messenger/conversations/{id}/read",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messenger/conversations/{{conversationsId}}/read",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "messenger",
+                "conversations",
+                "{{conversationsId}}",
+                "read"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"messageId\": \"{{messageId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clinical Messaging Connections",
+      "item": [
+        {
+          "name": "DELETE /messenger/connections/{provider}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messenger/connections/{{provider}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["messenger", "connections", "{{provider}}"]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "GET /messenger/connections",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messenger/connections",
+              "host": ["{{baseUrl}}"],
+              "path": ["messenger", "connections"]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "POST /messenger/connections/{provider}/verify",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messenger/connections/{{provider}}/verify",
+              "host": ["{{baseUrl}}"],
+              "path": ["messenger", "connections", "{{provider}}", "verify"]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "PUT /messenger/connections/{provider}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messenger/connections/{{provider}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["messenger", "connections", "{{provider}}"]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fields\": {}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3862,6 +4202,128 @@
       ]
     },
     {
+      "name": "Message Categories",
+      "item": [
+        {
+          "name": "DELETE /message-categories/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message-categories/{{messageCategoriesId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["message-categories", "{{messageCategoriesId}}"]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "GET /message-categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message-categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["message-categories"]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "PATCH /message-categories/{id}",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message-categories/{{messageCategoriesId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["message-categories", "{{messageCategoriesId}}"]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman {{$timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST /message-categories",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message-categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["message-categories"]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman {{$timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST /message-categories/{id}/restore",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message-categories/{{messageCategoriesId}}/restore",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "message-categories",
+                "{{messageCategoriesId}}",
+                "restore"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
       "name": "Message Templates",
       "item": [
         {
@@ -3940,7 +4402,108 @@
             "description": "Actualizar plantilla de mensaje",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"clinicId\": \"{{clinicId}}\",\n  \"channel\": \"email\",\n  \"name\": \"Recordatorio de cita\",\n  \"body\": \"Estimado {{nombre}}, le recordamos su cita...\",\n  \"status\": \"active\"\n}",
+              "raw": "{\n  \"clinicId\": \"{{clinicId}}\",\n  \"categoryId\": \"{{categoryId}}\",\n  \"channel\": \"email\",\n  \"name\": \"Recordatorio de cita\",\n  \"body\": \"Estimado {{nombre}}, le recordamos su cita...\",\n  \"status\": \"active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Unregister this device push token",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/push-devices",
+              "host": ["{{baseUrl}}"],
+              "path": ["push-devices"]
+            },
+            "description": "Unregister this device push token",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List notifications for the authenticated user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications"]
+            },
+            "description": "List notifications for the authenticated user"
+          }
+        },
+        {
+          "name": "Dismiss a notification",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/{{notificationsId}}/dismiss",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "{{notificationsId}}", "dismiss"]
+            },
+            "description": "Dismiss a notification"
+          }
+        },
+        {
+          "name": "Mark a notification as read",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/{{notificationsId}}/read",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "{{notificationsId}}", "read"]
+            },
+            "description": "Mark a notification as read"
+          }
+        },
+        {
+          "name": "Mark all notifications as read",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/read-all",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "read-all"]
+            },
+            "description": "Mark all notifications as read"
+          }
+        },
+        {
+          "name": "Register or update this device push token",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/push-devices",
+              "host": ["{{baseUrl}}"],
+              "path": ["push-devices"]
+            },
+            "description": "Register or update this device push token",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token}}\",\n  \"platform\": \"android\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -5128,24 +5691,6 @@
                 }
               }
             }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Seed",
-      "item": [
-        {
-          "name": "Ejecutar seed de datos de prueba",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/seed",
-              "host": ["{{baseUrl}}"],
-              "path": ["seed"]
-            },
-            "description": "Ejecutar seed de datos de prueba"
           }
         }
       ]

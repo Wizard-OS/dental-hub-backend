@@ -16,6 +16,7 @@ describe('Messaging, reminders, and expenses (e2e)', () => {
   let app: INestApplication<App>;
   let adminToken: string;
   let clinicMainId: string;
+  let clinicEastId: string;
 
   let patientAnaId: string;
   let appointmentId: string;
@@ -38,6 +39,12 @@ describe('Messaging, reminders, and expenses (e2e)', () => {
       seedResponse.body,
       'clinicIds',
       'clinic-main',
+    );
+
+    clinicEastId = readJsonString(
+      seedResponse.body,
+      'clinicIds',
+      'clinic-east',
     );
 
     const loginResponse = await request(app.getHttpServer())
@@ -71,6 +78,91 @@ describe('Messaging, reminders, and expenses (e2e)', () => {
     if (app) {
       await app.close();
     }
+  });
+
+  it('persists categories, rejects foreign assignments, and preserves templates on archive/restore', async () => {
+    const headers = {
+      Authorization: `Bearer ${adminToken}`,
+      'x-clinic-id': clinicMainId,
+    };
+    const created = await request(app.getHttpServer())
+      .post('/message-categories')
+      .set(headers)
+      .send({ name: '  Recall  ' })
+      .expect(201);
+    const categoryId = readJsonString(created.body, 'id');
+
+    expect(readJsonString(created.body, 'name')).toBe('Recall');
+    const template = await request(app.getHttpServer())
+      .post('/message-templates')
+      .set(headers)
+      .send({
+        name: 'Recall template',
+        channel: 'whatsapp',
+        body: 'Hello patient',
+        categoryId,
+      })
+      .expect(201);
+    const id = readJsonString(template.body, 'id');
+
+    await request(app.getHttpServer())
+      .patch(`/message-categories/${categoryId}`)
+      .set(headers)
+      .send({ name: 'Annual recall' })
+      .expect(200);
+    await request(app.getHttpServer())
+      .delete(`/message-categories/${categoryId}`)
+      .set(headers)
+      .expect(200);
+    const reloaded = await request(app.getHttpServer())
+      .get(`/message-templates/${id}`)
+      .set(headers)
+      .expect(200);
+
+    expect(readJsonString(reloaded.body, 'categoryId')).toBe(categoryId);
+    await request(app.getHttpServer())
+      .patch(`/message-templates/${id}`)
+      .set(headers)
+      .send({ name: 'Updated template', categoryId })
+      .expect(200);
+    await request(app.getHttpServer())
+      .post('/message-templates')
+      .set(headers)
+      .send({
+        name: 'New assignment',
+        channel: 'email',
+        body: 'Hello patient',
+        categoryId,
+      })
+      .expect(400);
+    await request(app.getHttpServer())
+      .post(`/message-categories/${categoryId}/restore`)
+      .set(headers)
+      .expect(201);
+    const otherLogin = await request(app.getHttpServer())
+      .post('/auth/login')
+      .send({ email: 'test3@google.com', password: 'Abc123' })
+      .expect(201);
+    const otherHeaders = {
+      Authorization: `Bearer ${readJsonString(otherLogin.body, 'token')}`,
+      'x-clinic-id': clinicEastId,
+    };
+
+    await request(app.getHttpServer())
+      .patch(`/message-categories/${categoryId}`)
+      .set(otherHeaders)
+      .send({ name: 'Foreign edit' })
+      .expect(404);
+    await request(app.getHttpServer())
+      .post('/message-templates')
+      .set(otherHeaders)
+      .send({
+        name: 'Foreign category',
+        channel: 'email',
+        body: 'Hello patient',
+        categoryId,
+      })
+      .expect(400);
   });
 
   it('creates message template and reminder for appointment', async () => {

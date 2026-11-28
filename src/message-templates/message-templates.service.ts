@@ -9,6 +9,11 @@ import { isUUID } from 'class-validator';
 import { Repository } from 'typeorm';
 
 import { apiMessage } from '../common/i18n/api-message';
+import { MessageCategoriesUseCases } from '../message-categories/application/message-categories.use-cases';
+import {
+  CategoryArchivedError,
+  CategoryNotFoundError,
+} from '../message-categories/domain/message-category';
 
 import { CreateMessageTemplateDto } from './dto/create-message-template.dto';
 import { UpdateMessageTemplateDto } from './dto/update-message-template.dto';
@@ -20,6 +25,7 @@ export class MessageTemplatesService {
   constructor(
     @InjectRepository(MessageTemplate)
     private readonly messageTemplateRepository: Repository<MessageTemplate>,
+    private readonly categories: MessageCategoriesUseCases,
   ) {}
 
   async create(clinicId: string, dto: CreateMessageTemplateDto) {
@@ -28,6 +34,8 @@ export class MessageTemplatesService {
         apiMessage('api.messages.clinicid_does_not_match_x_clinic_id_scope'),
       );
     }
+
+    await this.assertCategory(clinicId, dto.categoryId);
 
     const template = this.messageTemplateRepository.create({
       ...dto,
@@ -75,9 +83,32 @@ export class MessageTemplatesService {
       );
     }
 
+    if (dto.categoryId !== template.categoryId) {
+      await this.assertCategory(clinicId, dto.categoryId);
+    }
+
     Object.assign(template, dto);
 
     return await this.messageTemplateRepository.save(template);
+  }
+
+  private async assertCategory(clinicId: string, id?: string | null) {
+    if (!id) return;
+
+    try {
+      await this.categories.assertAssignable(clinicId, id);
+    } catch (error) {
+      if (
+        error instanceof CategoryArchivedError ||
+        error instanceof CategoryNotFoundError
+      ) {
+        throw new BadRequestException(
+          'Message category is unavailable in this clinic',
+        );
+      }
+
+      throw error;
+    }
   }
 
   async remove(clinicId: string, id: string) {

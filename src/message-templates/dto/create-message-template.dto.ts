@@ -22,6 +22,14 @@ export class CreateMessageTemplateDto {
   @IsOptional()
   clinicId?: string;
 
+  @ApiPropertyOptional({
+    nullable: true,
+    description: 'Message category in the current clinic',
+  })
+  @IsOptional()
+  @IsUUID()
+  categoryId?: string | null;
+
   @ApiProperty({
     enum: NotificationChannel,
     example: NotificationChannel.EMAIL,

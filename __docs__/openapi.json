@@ -2917,21 +2917,6 @@
         ]
       }
     },
-    "/api/seed": {
-      "get": {
-        "operationId": "SeedController_executeSeed",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Seed ejecutado correctamente"
-          }
-        },
-        "summary": "Ejecutar seed de datos de prueba",
-        "tags": [
-          "Seed"
-        ]
-      }
-    },
     "/api/patient-assignments": {
       "get": {
         "operationId": "PatientAssignmentsController_findAll",
@@ -4550,6 +4535,664 @@
         "summary": "Eliminar plantilla de mensaje",
         "tags": [
           "Message Templates"
+        ]
+      }
+    },
+    "/api/message-categories": {
+      "get": {
+        "operationId": "MessageCategoriesController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Message Categories"
+        ]
+      },
+      "post": {
+        "operationId": "MessageCategoriesController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryNameDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Message Categories"
+        ]
+      }
+    },
+    "/api/message-categories/{id}": {
+      "patch": {
+        "operationId": "MessageCategoriesController_rename",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryNameDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Message Categories"
+        ]
+      },
+      "delete": {
+        "operationId": "MessageCategoriesController_archive",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Message Categories"
+        ]
+      }
+    },
+    "/api/message-categories/{id}/restore": {
+      "post": {
+        "operationId": "MessageCategoriesController_restore",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Message Categories"
+        ]
+      }
+    },
+    "/api/messenger/connections": {
+      "get": {
+        "operationId": "MessagingConnectionsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Clinical Messaging Connections"
+        ]
+      }
+    },
+    "/api/messenger/connections/{provider}": {
+      "put": {
+        "operationId": "MessagingConnectionsController_configure",
+        "parameters": [
+          {
+            "name": "provider",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Clinical Messaging Connections"
+        ]
+      },
+      "delete": {
+        "operationId": "MessagingConnectionsController_disconnect",
+        "parameters": [
+          {
+            "name": "provider",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Clinical Messaging Connections"
+        ]
+      }
+    },
+    "/api/messenger/connections/{provider}/verify": {
+      "post": {
+        "operationId": "MessagingConnectionsController_verify",
+        "parameters": [
+          {
+            "name": "provider",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Clinical Messaging Connections"
+        ]
+      }
+    },
+    "/api/messenger/patients/{patientId}/preferences": {
+      "get": {
+        "operationId": "MessagingPreferencesController_list",
+        "parameters": [
+          {
+            "name": "patientId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Clinical Contact Preferences"
+        ]
+      }
+    },
+    "/api/messenger/patients/{patientId}/preferences/{channel}": {
+      "put": {
+        "operationId": "MessagingPreferencesController_set",
+        "parameters": [
+          {
+            "name": "patientId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "channel",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreferenceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Clinical Contact Preferences"
+        ]
+      }
+    },
+    "/api/messenger/conversations": {
+      "get": {
+        "operationId": "MessagingConversationsController_list",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Cantidad de registros por página",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "description": "Desplazamiento (offset)",
+            "schema": {
+              "minimum": 0,
+              "example": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "unmatched",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "name": "patientId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Clinical Conversations"
+        ]
+      }
+    },
+    "/api/messenger/conversations/{id}": {
+      "get": {
+        "operationId": "MessagingConversationsController_find",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Clinical Conversations"
+        ]
+      }
+    },
+    "/api/messenger/conversations/{id}/messages": {
+      "get": {
+        "operationId": "MessagingConversationsController_messages",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Cantidad de registros por página",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "description": "Desplazamiento (offset)",
+            "schema": {
+              "minimum": 0,
+              "example": 0,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Clinical Conversations"
+        ]
+      }
+    },
+    "/api/messenger/conversations/{id}/read": {
+      "post": {
+        "operationId": "MessagingConversationsController_read",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadConversationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Clinical Conversations"
+        ]
+      }
+    },
+    "/api/messenger/conversations/{id}/patient": {
+      "patch": {
+        "operationId": "MessagingConversationsController_associate",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssociatePatientDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Clinical Conversations"
         ]
       }
     },
@@ -6727,6 +7370,162 @@
         "summary": "Actualizar preferencias de notificación",
         "tags": [
           "Notification Preferences"
+        ]
+      }
+    },
+    "/api/push-devices": {
+      "put": {
+        "operationId": "NotificationsController_registerDevice",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushDeviceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Push device registered"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Register or update this device push token",
+        "tags": [
+          "Notifications"
+        ]
+      },
+      "delete": {
+        "operationId": "NotificationsController_unregisterDevice",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnregisterPushDeviceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Push device unregistered"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Unregister this device push token",
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
+    "/api/notifications": {
+      "get": {
+        "operationId": "NotificationsController_listNotifications",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "User notification inbox"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List notifications for the authenticated user",
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
+    "/api/notifications/{id}/read": {
+      "patch": {
+        "operationId": "NotificationsController_markRead",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Notification updated"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Mark a notification as read",
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
+    "/api/notifications/read-all": {
+      "patch": {
+        "operationId": "NotificationsController_markAllRead",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Notifications updated"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Mark all notifications as read",
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
+    "/api/notifications/{id}/dismiss": {
+      "patch": {
+        "operationId": "NotificationsController_dismiss",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Notification updated"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Dismiss a notification",
+        "tags": [
+          "Notifications"
         ]
       }
     },
@@ -10474,6 +11273,10 @@
               "push_notification"
             ]
           },
+          "categoryId": {
+            "type": "string",
+            "nullable": true
+          },
           "name": {
             "type": "string"
           },
@@ -10501,6 +11304,7 @@
           "clinic",
           "clinicId",
           "channel",
+          "categoryId",
           "name",
           "body",
           "status",
@@ -10524,6 +11328,7 @@
             "type": "string",
             "enum": [
               "email",
+              "whatsapp",
               "sms",
               "push_notification"
             ]
@@ -11783,6 +12588,12 @@
             "format": "uuid",
             "description": "UUID de la clínica. Opcional/deprecado en endpoints con x-clinic-id."
           },
+          "categoryId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid",
+            "description": "Message category in the current clinic"
+          },
           "channel": {
             "enum": [
               "email",
@@ -11831,6 +12642,12 @@
             "format": "uuid",
             "description": "UUID de la clínica. Opcional/deprecado en endpoints con x-clinic-id."
           },
+          "categoryId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid",
+            "description": "Message category in the current clinic"
+          },
           "channel": {
             "enum": [
               "email",
@@ -11865,6 +12682,71 @@
             "description": "Estado de la plantilla"
           }
         }
+      },
+      "CategoryNameDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "ConnectionDto": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "fields"
+        ]
+      },
+      "PreferenceDto": {
+        "type": "object",
+        "properties": {
+          "consent": {
+            "type": "string",
+            "enum": [
+              "opted_in",
+              "opted_out",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "consent"
+        ]
+      },
+      "ReadConversationDto": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "messageId"
+        ]
+      },
+      "AssociatePatientDto": {
+        "type": "object",
+        "properties": {
+          "patientId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "patientId"
+        ]
       },
       "CreateTreatmentDto": {
         "type": "object",
@@ -12547,6 +13429,7 @@
           "type": {
             "enum": [
               "email",
+              "whatsapp",
               "sms",
               "push_notification"
             ],
@@ -12605,6 +13488,7 @@
           "type": {
             "enum": [
               "email",
+              "whatsapp",
               "sms",
               "push_notification"
             ],
@@ -12681,6 +13565,38 @@
             "description": "Alertas de facturación"
           }
         }
+      },
+      "PushDeviceDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "android",
+              "ios"
+            ]
+          }
+        },
+        "required": [
+          "token",
+          "platform"
+        ]
+      },
+      "UnregisterPushDeviceDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "token"
+        ]
       },
       "CreatePaymentMethodDto": {
         "type": "object",

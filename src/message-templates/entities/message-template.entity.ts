@@ -31,6 +31,9 @@ export class MessageTemplate {
   })
   channel: NotificationChannel;
 
+  @Column('uuid', { nullable: true })
+  categoryId: string | null;
+
   @Column('text')
   name: string;
 
