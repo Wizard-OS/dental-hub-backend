@@ -2,6 +2,8 @@
 
 API backend para gestión clínica dental (estilo consultorio) con arquitectura modular en NestJS, PostgreSQL y TypeORM.
 
+Para dar de alta una clínica y un odontólogo, seguir la [guía de creación de clínica y doctor](__docs__/clinic-and-doctor-setup.md), con ejemplos de registro, membresías, permisos y verificación de acceso.
+
 ## Requisitos
 
 - Node.js 26.12.1 o una versión posterior de la rama 26.x (`.node-version` fija 26.12.1)

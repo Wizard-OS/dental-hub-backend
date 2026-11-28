@@ -1,5 +1,7 @@
 # Feature 02 - Clinicas, Equipo y Roles
 
+Para el procedimiento actual de alta, consultar [Crear una clínica y un doctor](../clinic-and-doctor-setup.md). Esta feature conserva el alcance y los criterios del backlog; la guía documenta el flujo implementado.
+
 ## Epica Jira
 
 **DH-CLINIC - Gestion de clinica, equipo y membresias**

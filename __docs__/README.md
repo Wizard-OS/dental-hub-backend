@@ -1,5 +1,9 @@
 # DentalHub Backend - Features para Jira
 
+## Guías operativas
+
+- [Crear una clínica y un doctor](clinic-and-doctor-setup.md): flujo actual de la API con ejemplos de requests, roles, permisos y verificación de acceso.
+
 ## Proposito
 
 Esta carpeta convierte el PRD de referencia en salidas operables para Jira. Cada archivo en `features/` puede mapearse a una epica o a un conjunto de historias del backlog.
