@@ -308,6 +308,11 @@
       "key": "conversationsId",
       "value": "",
       "type": "string"
+    },
+    {
+      "key": "documentTemplatesId",
+      "value": "",
+      "type": "string"
     }
   ],
   "item": [
@@ -3314,6 +3319,124 @@
       ]
     },
     {
+      "name": "Document Templates",
+      "item": [
+        {
+          "name": "GET /document-templates",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/document-templates",
+              "host": ["{{baseUrl}}"],
+              "path": ["document-templates"]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "GET /document-templates/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/document-templates/{{documentTemplatesId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["document-templates", "{{documentTemplatesId}}"]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "GET /document-templates/consent-config",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/document-templates/consent-config",
+              "host": ["{{baseUrl}}"],
+              "path": ["document-templates", "consent-config"]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "POST /document-templates",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/document-templates",
+              "host": ["{{baseUrl}}"],
+              "path": ["document-templates"]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"{{title}}\",\n  \"category\": \"certificado\",\n  \"description\": \"Generado desde Postman\",\n  \"content\": \"Texto generado desde Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT /document-templates/consent-config",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-clinic-id",
+                "value": "{{clinicId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/document-templates/consent-config",
+              "host": ["{{baseUrl}}"],
+              "path": ["document-templates", "consent-config"]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": 1,\n  \"baseText\": \"{{baseText}}\",\n  \"procedures\": [\n    {\n      \"key\": \"operatoria\",\n      \"title\": \"{{title}}\",\n      \"content\": \"Texto generado desde Postman\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "name": "Expenses",
       "item": [
         {
@@ -5175,6 +5298,11 @@
                   "key": "clinicalNoteId",
                   "type": "text",
                   "value": "{{clinicalNoteId}}"
+                },
+                {
+                  "key": "generatedDocumentId",
+                  "type": "text",
+                  "value": "{{generatedDocumentId}}"
                 },
                 {
                   "key": "treatmentId",

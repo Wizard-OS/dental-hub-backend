@@ -4379,6 +4379,179 @@
         ]
       }
     },
+    "/api/document-templates": {
+      "get": {
+        "operationId": "DocumentsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Document Templates"
+        ]
+      },
+      "post": {
+        "operationId": "DocumentsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDocumentTemplateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Document Templates"
+        ]
+      }
+    },
+    "/api/document-templates/consent-config": {
+      "get": {
+        "operationId": "DocumentsController_consent",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Document Templates"
+        ]
+      },
+      "put": {
+        "operationId": "DocumentsController_saveConsent",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveConsentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Document Templates"
+        ]
+      }
+    },
+    "/api/document-templates/{id}": {
+      "get": {
+        "operationId": "DocumentsController_find",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "x-clinic-id": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Document Templates"
+        ]
+      }
+    },
     "/api/message-templates": {
       "post": {
         "operationId": "MessageTemplatesController_create",
@@ -6455,6 +6628,10 @@
                   },
                   "clinicalNoteId": {
                     "type": "string"
+                  },
+                  "generatedDocumentId": {
+                    "type": "string",
+                    "format": "uuid"
                   },
                   "treatmentId": {
                     "type": "string"
@@ -10582,6 +10759,10 @@
           "patientId": {
             "type": "string"
           },
+          "generatedDocumentId": {
+            "type": "string",
+            "nullable": true
+          },
           "appointment": {
             "nullable": true,
             "type": "object",
@@ -10748,6 +10929,7 @@
           "id",
           "patient",
           "patientId",
+          "generatedDocumentId",
           "appointment",
           "appointmentId",
           "clinicalNote",
@@ -12579,6 +12761,85 @@
             "description": "UUID de la membresía que registró el gasto"
           }
         }
+      },
+      "ConsentProcedureDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "operatoria",
+              "cirugia",
+              "implantes",
+              "endodoncia",
+              "protesis",
+              "ortodoncia",
+              "carillas"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "content"
+        ]
+      },
+      "SaveConsentDto": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "number"
+          },
+          "baseText": {
+            "type": "string"
+          },
+          "procedures": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConsentProcedureDto"
+            }
+          }
+        },
+        "required": [
+          "revision",
+          "baseText",
+          "procedures"
+        ]
+      },
+      "CreateDocumentTemplateDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "certificado",
+              "prescripcion",
+              "contrato",
+              "formulario"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "category",
+          "description",
+          "content"
+        ]
       },
       "CreateMessageTemplateDto": {
         "type": "object",

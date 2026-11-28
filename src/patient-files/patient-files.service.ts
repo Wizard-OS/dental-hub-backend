@@ -99,33 +99,78 @@ export class PatientFilesService {
           context.clinicId,
         );
 
-        await this.membershipService.assertCanStoreFile(
-          context.clinicId,
-          file.size,
+        const save = async () => {
+          await this.membershipService.assertCanStoreFile(
+            context.clinicId,
+            file.size,
+          );
+          await this.patientFileScope.assertRelationsForPatient({
+            patientId,
+            clinicId: context.clinicId,
+            appointmentId: dto.appointmentId,
+            clinicalNoteId: dto.clinicalNoteId,
+            treatmentId: dto.treatmentId,
+          });
+
+          const fileType = dto.type ?? this.inferFileType(file.mimetype);
+
+          return this.uploadAndSaveFile({
+            context,
+            patient,
+            patientId,
+            uploadedByMembershipId,
+            file,
+            baseUrl,
+            type: fileType,
+            description: dto.description,
+            appointmentId: dto.appointmentId,
+            clinicalNoteId: dto.clinicalNoteId,
+            treatmentId: dto.treatmentId,
+            generatedDocumentId: dto.generatedDocumentId,
+          });
+        };
+
+        if (!dto.generatedDocumentId) return save();
+
+        if (
+          file.mimetype !== 'application/pdf' ||
+          (dto.type && dto.type !== PatientFileType.PDF)
+        ) {
+          throw new BadRequestException(
+            'Generated documents must be PDF files',
+          );
+        }
+
+        const generatedDocumentId = dto.generatedDocumentId;
+        const checksum = await this.calculateChecksum(file.path);
+
+        // Serialize retries across all API instances before uploading to storage.
+        return this.patientFileRepository.manager.transaction(
+          async (manager) => {
+            await manager.query(
+              'SELECT pg_advisory_xact_lock(hashtextextended($1, 0))',
+              [`${context.clinicId}:${patientId}:${generatedDocumentId}`],
+            );
+            const existing = await manager.getRepository(PatientFile).findOne({
+              where: { patientId, generatedDocumentId },
+              withDeleted: true,
+            });
+
+            if (existing) {
+              if (existing.deletedAt || existing.checksum !== checksum) {
+                throw new ConflictException(
+                  'Generated document identifier already used for different or deleted content',
+                );
+              }
+
+              await deleteUploadedFile(file.path);
+
+              return existing;
+            }
+
+            return save();
+          },
         );
-        await this.patientFileScope.assertRelationsForPatient({
-          patientId,
-          clinicId: context.clinicId,
-          appointmentId: dto.appointmentId,
-          clinicalNoteId: dto.clinicalNoteId,
-          treatmentId: dto.treatmentId,
-        });
-
-        const fileType = dto.type ?? this.inferFileType(file.mimetype);
-
-        return this.uploadAndSaveFile({
-          context,
-          patient,
-          patientId,
-          uploadedByMembershipId,
-          file,
-          baseUrl,
-          type: fileType,
-          description: dto.description,
-          appointmentId: dto.appointmentId,
-          clinicalNoteId: dto.clinicalNoteId,
-          treatmentId: dto.treatmentId,
-        });
       },
     );
   }
@@ -650,6 +695,7 @@ export class PatientFilesService {
     appointmentId?: string | null;
     clinicalNoteId?: string | null;
     treatmentId?: string | null;
+    generatedDocumentId?: string;
   }) {
     const id = randomUUID();
     const checksum = await this.calculateChecksum(input.file.path);
@@ -675,6 +721,7 @@ export class PatientFilesService {
       const patientFile = this.patientFileRepository.create({
         id,
         patientId: input.patientId,
+        generatedDocumentId: input.generatedDocumentId ?? null,
         appointmentId: input.appointmentId ?? null,
         clinicalNoteId: input.clinicalNoteId ?? null,
         treatmentId: input.treatmentId ?? null,

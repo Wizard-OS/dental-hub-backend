@@ -27,6 +27,7 @@ import {
   createTypeOrmOptions,
   isSeedEndpointEnabled,
 } from './config/app-module-options';
+import { DocumentTemplatesModule } from './document-templates/document-templates.module';
 import { ExpensesModule } from './expenses/expenses.module';
 import { HelpCenterModule } from './help-center/help-center.module';
 import { InvoicesModule } from './invoices/invoices.module';
@@ -89,6 +90,7 @@ import { UserSessionsModule } from './user-sessions/user-sessions.module';
     InvoicesModule,
     PaymentsModule,
     ExpensesModule,
+    DocumentTemplatesModule,
     MessageTemplatesModule,
     ClinicalMessagingModule,
     OutboundMessagesModule,

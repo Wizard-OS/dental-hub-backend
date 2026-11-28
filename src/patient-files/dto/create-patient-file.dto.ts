@@ -7,6 +7,14 @@ import { PatientFileType } from '../interfaces/patient-file-type.enum';
 
 export class CreatePatientFileDto {
   @ApiPropertyOptional({
+    description:
+      'Stable UUID for an immutable generated PDF; reuse when retrying',
+  })
+  @IsUUID()
+  @IsOptional()
+  generatedDocumentId?: string;
+
+  @ApiPropertyOptional({
     enum: PatientFileType,
     example: PatientFileType.RADIOGRAPHY,
   })

@@ -96,6 +96,7 @@ export class PatientFilesController {
         description: { type: 'string' },
         appointmentId: { type: 'string' },
         clinicalNoteId: { type: 'string' },
+        generatedDocumentId: { type: 'string', format: 'uuid' },
         treatmentId: { type: 'string' },
       },
     },

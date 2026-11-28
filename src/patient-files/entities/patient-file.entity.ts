@@ -4,6 +4,7 @@ import {
   CreateDateColumn,
   DeleteDateColumn,
   Entity,
+  Index,
   JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
@@ -21,6 +22,11 @@ import { PatientFileSyncSource } from '../interfaces/patient-file-sync-source.en
 import { PatientFileType } from '../interfaces/patient-file-type.enum';
 
 @Entity('patient_files')
+@Index(
+  'IDX_patient_files_generated_document',
+  ['patientId', 'generatedDocumentId'],
+  { unique: true },
+)
 export class PatientFile {
   @PrimaryGeneratedColumn('uuid')
   id: string;
@@ -31,6 +37,9 @@ export class PatientFile {
 
   @Column('uuid')
   patientId: string;
+
+  @Column('uuid', { nullable: true })
+  generatedDocumentId: string | null;
 
   @ManyToOne(() => Appointment, { onDelete: 'SET NULL' })
   @JoinColumn({ name: 'appointmentId' })
