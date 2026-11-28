@@ -5,10 +5,12 @@ import {
   ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
+
 import { I18n, I18nContext } from 'nestjs-i18n';
 
 import { Auth } from '../../auth/decorators';
 import { GetPatientGenderOptions } from '../application/get-patient-gender-options.use-case';
+
 import { PatientGenderOptionResponseDto } from './dto/patient-gender-option.response.dto';
 
 @ApiTags('Common')

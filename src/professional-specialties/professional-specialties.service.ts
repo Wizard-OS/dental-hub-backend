@@ -4,9 +4,11 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import { Repository } from 'typeorm';
 
 import { apiMessage } from '../common/i18n/api-message';
+
 import { CreateProfessionalSpecialtyDto } from './dto/create-professional-specialty.dto';
 import { UpdateProfessionalSpecialtyDto } from './dto/update-professional-specialty.dto';
 import { ProfessionalSpecialty } from './entities/professional-specialty.entity';

@@ -2,6 +2,7 @@ import { BadRequestException } from '@nestjs/common';
 
 import { apiMessage } from '../common/i18n/api-message';
 import { getEnv } from '../config/env';
+
 import { BillingInterval } from './interfaces/billing-interval.enum';
 
 export const TRIAL_DAYS = 14;

@@ -26,6 +26,7 @@ import { AuthClinic, GetClinicId } from '../auth/decorators';
 import { ClinicMembershipRole } from '../clinic-memberships/interfaces/clinic-membership-role.enum';
 import { ListQueryDto } from '../common/dtos/list-query.dto';
 import { ApiPaginatedResponse } from '../common/presentation/api-paginated-response';
+
 import { CreateTreatmentSessionDto } from './dto/create-treatment-session.dto';
 import { UpdateTreatmentSessionDto } from './dto/update-treatment-session.dto';
 import { TreatmentSessionsService } from './treatment-sessions.service';

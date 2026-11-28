@@ -24,6 +24,7 @@ import {
   GetClinicId,
 } from '../auth/decorators';
 import { ClinicPermission } from '../auth/interfaces';
+
 import { ClinicMembershipsService } from './clinic-memberships.service';
 import { CreateClinicMembershipDto } from './dto/create-clinic-membership.dto';
 import { UpdateClinicMembershipDto } from './dto/update-clinic-membership.dto';

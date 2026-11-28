@@ -20,6 +20,7 @@ import {
 import { Public } from '../auth/decorators/public.decorator';
 import { ClinicPermission } from '../auth/interfaces';
 import { ClinicMembershipRole } from '../clinic-memberships/interfaces/clinic-membership-role.enum';
+
 import { BillingService } from './billing.service';
 import { CreateBillingCheckoutDto } from './dto/create-billing-checkout.dto';
 

@@ -29,6 +29,7 @@ import {
 } from '../auth/decorators';
 import { ClinicMembershipRole } from '../clinic-memberships/interfaces/clinic-membership-role.enum';
 import { ClinicAccessContext } from '../patients/services/patient-access.service';
+
 import { CreatePatientExamDto } from './dto/create-patient-exam.dto';
 import { UpdatePatientExamDto } from './dto/create-patient-exam.dto';
 import { QueryPatientExamsDto } from './dto/query-patient-exams.dto';

@@ -48,9 +48,11 @@ export default tseslint.config(
             // Keep side-effect imports in their original relative order.
             ['^\\u0000'],
             ['^node:', builtinImportPattern],
+            ['^@nestjs/'],
             ['^@?\\w'],
             ['^(?:src|@)/', '^'],
-            ['^\\.'],
+            ['^\\.\\.(?:/|$)'],
+            ['^\\./', '^\\.$'],
           ],
         },
       ],

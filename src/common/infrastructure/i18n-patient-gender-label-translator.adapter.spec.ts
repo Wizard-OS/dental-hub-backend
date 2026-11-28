@@ -1,6 +1,7 @@
 import type { I18nService } from 'nestjs-i18n';
 
 import { Gender } from '../interfaces/gender.enum';
+
 import { I18nPatientGenderLabelTranslatorAdapter } from './i18n-patient-gender-label-translator.adapter';
 
 jest.mock('@nestjs/common', () => ({

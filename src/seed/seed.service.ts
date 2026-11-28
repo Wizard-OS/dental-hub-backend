@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import * as bcrypt from 'bcrypt';
 import { DataSource, Repository } from 'typeorm';
 
@@ -15,6 +16,7 @@ import { OdontogramEntry } from '../odontogram/entities/odontogram-entry.entity'
 import { PatientFile } from '../patient-files/entities/patient-file.entity';
 import { Patient } from '../patients/entities/patient.entity';
 import { Payment } from '../payments/entities/payment.entity';
+
 import { initialData } from './data/seed-data';
 
 @Injectable()

@@ -4,6 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import { isUUID } from 'class-validator';
 import { Repository } from 'typeorm';
 
@@ -12,6 +13,7 @@ import { apiMessage } from '../common/i18n/api-message';
 import { Invoice } from '../invoices/entities/invoice.entity';
 import { InvoiceStatus } from '../invoices/InvoiceStatus/InvoiceStatus.enum';
 import { Treatment } from '../treatments/entities/treatment.entity';
+
 import { CreatePaymentDto } from './dto/create-payment.dto';
 import { UpdatePaymentDto } from './dto/update-payment.dto';
 import { VoidPaymentDto } from './dto/void-payment.dto';

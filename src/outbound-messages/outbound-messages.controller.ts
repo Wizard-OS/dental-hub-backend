@@ -18,6 +18,7 @@ import {
 } from '@nestjs/swagger';
 
 import { AuthClinic, GetClinicId } from '../auth/decorators';
+
 import { CreateOutboundMessageDto } from './dto/create-outbound-message.dto';
 import { UpdateOutboundMessageDto } from './dto/update-outbound-message.dto';
 import { OutboundMessagesService } from './outbound-messages.service';

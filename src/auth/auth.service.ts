@@ -10,6 +10,7 @@ import {
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import type { Request } from 'express';
 import { Repository } from 'typeorm';
 
@@ -21,6 +22,7 @@ import { UserStorageIntegration } from '../storage/entities/user-storage-integra
 import { StorageIntegrationStatus } from '../storage/interfaces/storage-integration-status.enum';
 import { buildSessionMetadata } from '../user-sessions/device-metadata.util';
 import { UserSessionsService } from '../user-sessions/user-sessions.service';
+
 import type {
   AuthSecurityAccount,
   AuthSecurityTransactionPort,

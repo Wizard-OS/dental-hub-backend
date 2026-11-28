@@ -1,5 +1,6 @@
 import { MembershipPlanCode } from '../../membership/interfaces/membership-plan-code.enum';
 import { BillingInterval } from '../interfaces/billing-interval.enum';
+
 import { PayPalBillingProvider } from './paypal-billing.provider';
 
 describe('PayPal advertised trial validation', () => {

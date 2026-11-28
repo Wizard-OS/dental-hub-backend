@@ -7,6 +7,7 @@ import { Invoice } from '../invoices/entities/invoice.entity';
 import { Payment } from '../payments/entities/payment.entity';
 import { Reminder } from '../reminders/entities/reminder.entity';
 import { Treatment } from '../treatments/entities/treatment.entity';
+
 import { GetPatientGenderOptions } from './application/get-patient-gender-options.use-case';
 import {
   PATIENT_GENDER_LABEL_TRANSLATOR,

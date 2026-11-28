@@ -4,10 +4,12 @@ import {
   OnApplicationBootstrap,
   OnApplicationShutdown,
 } from '@nestjs/common';
+
 import { DataSource } from 'typeorm';
 
 import { getEnv } from '../config/env';
 import { ClinicSubscription } from '../membership/entities/clinic-subscription.entity';
+
 import { BillingService } from './billing.service';
 import { MembershipRemindersService } from './notifications/membership-reminders.service';
 import { MembershipRenewalsService } from './vault/membership-renewals.service';

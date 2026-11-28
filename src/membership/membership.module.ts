@@ -5,6 +5,7 @@ import { ClinicMembership } from '../clinic-memberships/entities/clinic-membersh
 import { OutboundMessagesModule } from '../outbound-messages/outbound-messages.module';
 import { PatientFile } from '../patient-files/entities/patient-file.entity';
 import { Patient } from '../patients/entities/patient.entity';
+
 import { ClinicSubscription } from './entities/clinic-subscription.entity';
 import { ClinicSubscriptionAuditLog } from './entities/clinic-subscription-audit-log.entity';
 import { MembershipController } from './membership.controller';

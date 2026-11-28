@@ -4,6 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import { isUUID } from 'class-validator';
 import { Repository } from 'typeorm';
 import { Brackets } from 'typeorm';
@@ -13,6 +14,7 @@ import { ValidRoles } from '../auth/interfaces';
 import { type ApiMessage, apiMessage } from '../common/i18n/api-message';
 import { SupportRequest } from '../help-center/entities/support-request.entity';
 import { UserSession } from '../user-sessions/entities/user-session.entity';
+
 import { QueryBackofficeUsersDto } from './dto/query-backoffice-users.dto';
 import { UpdateBackofficeUserDto } from './dto/update-backoffice-user.dto';
 

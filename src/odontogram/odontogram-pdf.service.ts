@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 
 import { Patient } from '../patients/entities/patient.entity';
+
 import { OdontogramEntry } from './entities/odontogram-entry.entity';
 import { ToothStatus } from './interfaces/tooth-status.enum';
 import { ToothSurface } from './interfaces/tooth-surface.enum';

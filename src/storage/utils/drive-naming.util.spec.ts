@@ -1,4 +1,5 @@
 import { PatientFileType } from '../../patient-files/interfaces/patient-file-type.enum';
+
 import {
   buildClinicRootFolderName,
   buildDriveFileName,

@@ -4,6 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import { isUUID } from 'class-validator';
 import { Repository } from 'typeorm';
 
@@ -16,6 +17,7 @@ import {
   ClinicAccessContext,
   PatientAccessService,
 } from '../patients/services/patient-access.service';
+
 import { CreateTreatmentDto } from './dto/create-treatment.dto';
 import { UpdateTreatmentDto } from './dto/update-treatment.dto';
 import { Treatment } from './entities/treatment.entity';

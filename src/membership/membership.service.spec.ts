@@ -1,5 +1,6 @@
 import { Clinic } from '../clinics/entities/clinic.entity';
 import type { OutboundMessagesService } from '../outbound-messages/outbound-messages.service';
+
 import { ClinicSubscription } from './entities/clinic-subscription.entity';
 import { ClinicSubscriptionAuditLog } from './entities/clinic-subscription-audit-log.entity';
 import { BillingProvider } from './interfaces/billing-provider.enum';

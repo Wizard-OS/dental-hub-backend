@@ -25,6 +25,7 @@ import {
   RegisterPushDeviceUseCase,
   UnregisterPushDeviceUseCase,
 } from '../application/notifications.use-cases';
+
 import { PushDeviceDto, UnregisterPushDeviceDto } from './dto/push-device.dto';
 
 @ApiTags('Notifications')

@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+
 import { applicationDefault, getApps, initializeApp } from 'firebase-admin/app';
 import type { Messaging } from 'firebase-admin/messaging';
 import { getMessaging } from 'firebase-admin/messaging';

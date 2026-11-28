@@ -18,6 +18,7 @@ import {
 } from '@nestjs/swagger';
 
 import { AuthClinic, GetClinicId } from '../auth/decorators';
+
 import { CreateMessageTemplateDto } from './dto/create-message-template.dto';
 import { UpdateMessageTemplateDto } from './dto/update-message-template.dto';
 import { MessageTemplatesService } from './message-templates.service';

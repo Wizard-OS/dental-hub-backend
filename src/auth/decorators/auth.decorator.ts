@@ -5,6 +5,7 @@ import { ClinicRoleGuard } from '../guards/clinic-role.guard';
 import { ClinicScopeGuard } from '../guards/clinic-scope.guard';
 import { UserRoleGuard } from '../guards/user-role.guard';
 import { ValidRoles } from '../interfaces';
+
 import { RoleProtected } from './role-protected.decorator';
 
 export function Auth(...roles: ValidRoles[]) {

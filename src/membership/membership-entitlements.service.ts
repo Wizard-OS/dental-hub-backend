@@ -1,5 +1,6 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import { Repository } from 'typeorm';
 
 import { ClinicMembership } from '../clinic-memberships/entities/clinic-membership.entity';
@@ -7,6 +8,7 @@ import { ClinicMembershipRole } from '../clinic-memberships/interfaces/clinic-me
 import { type ApiMessage, apiMessage } from '../common/i18n/api-message';
 import { PatientFile } from '../patient-files/entities/patient-file.entity';
 import { Patient } from '../patients/entities/patient.entity';
+
 import { MembershipPlanCode } from './interfaces/membership-plan-code.enum';
 
 type LimitValue = number | null;

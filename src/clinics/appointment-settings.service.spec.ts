@@ -2,6 +2,7 @@ import { BadRequestException, ForbiddenException } from '@nestjs/common';
 
 import { ClinicMembershipRole } from '../clinic-memberships/interfaces/clinic-membership-role.enum';
 import { NotificationChannel } from '../common/interfaces/notification-channel.enum';
+
 import { AppointmentAvailabilityService } from './appointment-availability.service';
 import { ClinicsService } from './clinics.service';
 

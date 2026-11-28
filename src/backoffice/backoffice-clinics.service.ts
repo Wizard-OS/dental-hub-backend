@@ -4,6 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import { isUUID } from 'class-validator';
 import { Repository } from 'typeorm';
 import { Brackets } from 'typeorm';
@@ -19,6 +20,7 @@ import { ClinicSubscription } from '../membership/entities/clinic-subscription.e
 import { MembershipService } from '../membership/membership.service';
 import { Patient } from '../patients/entities/patient.entity';
 import { Payment } from '../payments/entities/payment.entity';
+
 import { QueryBackofficeClinicsDto } from './dto/query-backoffice-clinics.dto';
 import { UpdateBackofficeClinicDto } from './dto/update-backoffice-clinic.dto';
 import { UpdateBackofficeSubscriptionDto } from './dto/update-backoffice-subscription.dto';

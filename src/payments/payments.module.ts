@@ -3,6 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { Invoice } from '../invoices/entities/invoice.entity';
 import { Treatment } from '../treatments/entities/treatment.entity';
+
 import { Payment } from './entities/payment.entity';
 import { PaymentsController } from './payments.controller';
 import { PaymentsService } from './payments.service';

@@ -7,6 +7,7 @@ import {
   NotFoundException,
   ServiceUnavailableException,
 } from '@nestjs/common';
+
 import { isUUID } from 'class-validator';
 import { DataSource, EntityManager } from 'typeorm';
 
@@ -22,6 +23,7 @@ import { MembershipEnrollment } from '../entities/membership-enrollment.entity';
 import { MembershipPaymentMethod } from '../entities/membership-payment-method.entity';
 import { BillingInterval } from '../interfaces/billing-interval.enum';
 import { membershipQuote } from '../membership-offer';
+
 import { withBillingLock } from './billing-lock';
 import {
   MembershipPaymentMethodsService,

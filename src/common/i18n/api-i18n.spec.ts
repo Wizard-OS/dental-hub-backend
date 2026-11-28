@@ -16,6 +16,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
+
 import { I18nModule, I18nValidationPipe } from 'nestjs-i18n';
 import request from 'supertest';
 
@@ -24,6 +25,7 @@ import { AppointmentAvailabilitySettingsDto } from '../../clinics/dto/update-app
 import { createI18nOptions } from '../../config/app-module-options';
 import { I18nHttpExceptionFilter } from '../filters/i18n-http-exception.filter';
 import { I18nResponseInterceptor } from '../interceptors/i18n-response.interceptor';
+
 import { apiMessage } from './api-message';
 import { ApiMessageTranslatorService } from './api-message-translator.service';
 

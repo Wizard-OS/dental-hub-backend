@@ -25,19 +25,25 @@ Use this skill for implementation and code changes in this repository. First ins
 
 ## Imports
 
-- Group imports in this order, with one blank line between nonempty groups: Node built-ins; external dependencies (including NestJS); internal absolute imports or aliases; relative imports.
+- Group imports in this order, with one blank line between nonempty groups: side-effect imports; Node built-ins; NestJS packages (`@nestjs/*`); other external dependencies; internal absolute imports or aliases; parent-directory imports (`../`); sibling imports (`./`). Parent-directory and sibling groups reflect path structure, not feature boundaries.
 - Use the repository's ESLint import sorter for consistent ordering within each group. Prefer `node:` for new built-in imports; do not rewrite existing module paths solely for style.
 - Preserve the relative order of side-effect imports. Keep them in the separate leading group expected by the sorter, and review initialization-sensitive modules before reordering any imports.
+- Whenever imports are added, removed, or changed, run `pnpm lint:fix` from `dental_hub_api/`, review the resulting diff, and run `pnpm lint`. Resolve remaining import diagnostics before finishing. Preserve side-effect ordering and runtime imports required by decorators, dependency injection, or ORM metadata.
 - Keep type-only imports in their source group. Use `import type` for types erased at runtime, but retain runtime imports needed by decorators, NestJS dependency injection, or emitted metadata. Do not bulk-convert imports to type-only imports.
 - Import through appropriate feature and architecture boundaries; a sorted import must still respect the NestJS Clean Architecture skill's dependency rules. Do not introduce aliases or change import paths just to create a group.
 
 ```typescript
+import 'reflect-metadata';
+
 import { randomUUID } from 'node:crypto';
 
 import { Injectable } from '@nestjs/common';
+
 import { Repository } from 'typeorm';
 
 import { apiMessage } from 'src/common/i18n/api-message';
+
+import { Clinic } from '../clinics/entities/clinic.entity';
 
 import { User } from './entities/user.entity';
 ```

@@ -1,5 +1,6 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import { EntityManager, Repository } from 'typeorm';
 
 import type { MembershipQuote } from '../billing/membership-offer';
@@ -9,6 +10,7 @@ import { apiMessage } from '../common/i18n/api-message';
 import { NotificationChannel } from '../common/interfaces/notification-channel.enum';
 import { getEnv } from '../config/env';
 import { OutboundMessagesService } from '../outbound-messages/outbound-messages.service';
+
 import { ClinicSubscription } from './entities/clinic-subscription.entity';
 import { ClinicSubscriptionAuditLog } from './entities/clinic-subscription-audit-log.entity';
 import { BillingProvider } from './interfaces/billing-provider.enum';

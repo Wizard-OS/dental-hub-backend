@@ -32,6 +32,7 @@ import { ClinicMembershipRole } from '../clinic-memberships/interfaces/clinic-me
 import { ListQueryDto } from '../common/dtos/list-query.dto';
 import { ApiPaginatedResponse } from '../common/presentation/api-paginated-response';
 import { ClinicAccessContext } from '../patients/services/patient-access.service';
+
 import { ClinicalNotesService } from './clinical-notes.service';
 import { CreateClinicalNoteDto } from './dto/create-clinical-note.dto';
 import { QueryClinicalNotesDto } from './dto/query-clinical-notes.dto';

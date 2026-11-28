@@ -1,8 +1,10 @@
 import { BadRequestException, UnauthorizedException } from '@nestjs/common';
+
 import * as bcrypt from 'bcrypt';
 
 import { apiMessage } from '../common/i18n/api-message';
 import { UserSession } from '../user-sessions/entities/user-session.entity';
+
 import type { LockedAuthSecurityAccount } from './application/ports/auth-security-transaction.port';
 import { AuthService } from './auth.service';
 import { User } from './entities/user.entity';

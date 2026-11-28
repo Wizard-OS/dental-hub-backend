@@ -2,6 +2,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 
 import { apiMessage } from '../common/i18n/api-message';
 import { NotificationChannel } from '../common/interfaces/notification-channel.enum';
+
 import {
   AppointmentAvailabilitySettingsDto,
   AppointmentBreakDto,

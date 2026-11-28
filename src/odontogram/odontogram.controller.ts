@@ -17,6 +17,7 @@ import {
   ApiSecurity,
   ApiTags,
 } from '@nestjs/swagger';
+
 import type { Request } from 'express';
 
 import {
@@ -29,6 +30,7 @@ import {
 } from '../auth/decorators';
 import { ClinicMembershipRole } from '../clinic-memberships/interfaces/clinic-membership-role.enum';
 import { ClinicAccessContext } from '../patients/services/patient-access.service';
+
 import { GenerateOdontogramPdfDto } from './dto/generate-odontogram-pdf.dto';
 import { UpdateOdontogramToothDto } from './dto/update-odontogram-tooth.dto';
 import { OdontogramService } from './odontogram.service';

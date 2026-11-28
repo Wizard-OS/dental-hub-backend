@@ -8,6 +8,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import { Repository } from 'typeorm';
 
 import { ClinicalNote } from '../clinical-notes/entities/clinical-note.entity';
@@ -20,6 +21,7 @@ import {
   PatientAccessService,
 } from '../patients/services/patient-access.service';
 import { Treatment } from '../treatments/entities/treatment.entity';
+
 import { GenerateOdontogramPdfDto } from './dto/generate-odontogram-pdf.dto';
 import { UpdateOdontogramToothDto } from './dto/update-odontogram-tooth.dto';
 import { OdontogramEntry } from './entities/odontogram-entry.entity';

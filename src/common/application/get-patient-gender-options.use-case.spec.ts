@@ -1,4 +1,5 @@
 import { Gender } from '../interfaces/gender.enum';
+
 import { GetPatientGenderOptions } from './get-patient-gender-options.use-case';
 import type { PatientGenderLabelTranslator } from './ports/patient-gender-label-translator.port';
 

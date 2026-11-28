@@ -4,6 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import { isUUID } from 'class-validator';
 import { EntityManager, Repository } from 'typeorm';
 
@@ -11,6 +12,7 @@ import { Appointment } from '../appointments/entities/appointment.entity';
 import { apiMessage } from '../common/i18n/api-message';
 import { MessageTemplate } from '../message-templates/entities/message-template.entity';
 import { Patient } from '../patients/entities/patient.entity';
+
 import { CreateOutboundMessageDto } from './dto/create-outbound-message.dto';
 import { UpdateOutboundMessageDto } from './dto/update-outbound-message.dto';
 import { OutboundMessage } from './entities/outbound-message.entity';

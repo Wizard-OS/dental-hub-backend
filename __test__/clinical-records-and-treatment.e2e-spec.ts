@@ -1,6 +1,7 @@
 import { HttpStatus, INestApplication } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
+
 import request from 'supertest';
 import { App } from 'supertest/types';
 import { Repository } from 'typeorm';
@@ -10,6 +11,7 @@ import { ClinicPermission } from '../src/auth/interfaces';
 import { ClinicMembership } from '../src/clinic-memberships/entities/clinic-membership.entity';
 import { ClinicMembershipRole } from '../src/clinic-memberships/interfaces/clinic-membership-role.enum';
 import { PatientProfessionalAssignment } from '../src/patient-assignments/entities/patient-professional-assignment.entity';
+
 import { readJsonArray, readJsonValue } from './support/json-response';
 import { readJsonString } from './support/json-response';
 import {

@@ -1,5 +1,6 @@
 import { BillingInterval } from '../interfaces/billing-interval.enum';
 import { membershipQuote } from '../membership-offer';
+
 import {
   maskedEmail,
   methodExpired,

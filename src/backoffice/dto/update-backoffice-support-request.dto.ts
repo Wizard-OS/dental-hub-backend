@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+
 import { IsEnum } from 'class-validator';
 import { i18nValidationMessage } from 'nestjs-i18n';
 

@@ -6,10 +6,12 @@ import {
   Injectable,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import { Repository } from 'typeorm';
 
 import type { MembershipQuote } from '../billing/membership-offer';
 import { apiMessage } from '../common/i18n/api-message';
+
 import { ClinicSubscription } from './entities/clinic-subscription.entity';
 import { MembershipPlanCode } from './interfaces/membership-plan-code.enum';
 import { SubscriptionStatus } from './interfaces/subscription-status.enum';

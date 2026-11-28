@@ -4,6 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import { In, Repository } from 'typeorm';
 
 import { ClinicalNote } from '../clinical-notes/entities/clinical-note.entity';
@@ -14,6 +15,7 @@ import {
   ClinicAccessContext,
   PatientAccessService,
 } from '../patients/services/patient-access.service';
+
 import {
   CreatePatientExamDto,
   UpdatePatientExamDto,

@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import { Repository } from 'typeorm';
 
 import { Appointment } from '../appointments/entities/appointment.entity';
@@ -11,6 +12,7 @@ import { Reminder } from '../reminders/entities/reminder.entity';
 import { ReminderStatus } from '../reminders/interfaces/reminder-status.enum';
 import { Treatment } from '../treatments/entities/treatment.entity';
 import { TreatmentStatus } from '../treatments/interfaces/treatment-status.enum';
+
 import { DashboardResponse } from './interfaces/dashboard-response.interface';
 
 @Injectable()

@@ -15,6 +15,7 @@ import { PassportModule } from '@nestjs/passport';
 import { Test } from '@nestjs/testing';
 import { Throttle, ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { getRepositoryToken } from '@nestjs/typeorm';
+
 import { I18nModule } from 'nestjs-i18n';
 import request from 'supertest';
 
@@ -27,6 +28,7 @@ import { I18nHttpExceptionFilter } from '../common/filters/i18n-http-exception.f
 import { ApiMessageTranslatorService } from '../common/i18n/api-message-translator.service';
 import { I18nResponseInterceptor } from '../common/interceptors/i18n-response.interceptor';
 import { UserSessionsService } from '../user-sessions/user-sessions.service';
+
 import { createI18nOptions } from './app-module-options';
 import { configureHttp } from './configure-http';
 

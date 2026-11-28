@@ -5,6 +5,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+
 import { DataSource, EntityManager, IsNull } from 'typeorm';
 
 import { apiMessage } from '../../common/i18n/api-message';
@@ -14,6 +15,7 @@ import { CreateMembershipPaymentMethodDto } from '../dto/membership-payment-meth
 import { MembershipPaymentMethod } from '../entities/membership-payment-method.entity';
 import { MembershipSetupSession } from '../entities/membership-setup-session.entity';
 import { PayPalRequestError } from '../providers/paypal-billing.provider';
+
 import { withBillingLock } from './billing-lock';
 import { PayPalVaultProvider, VaultResource } from './paypal-vault.provider';
 

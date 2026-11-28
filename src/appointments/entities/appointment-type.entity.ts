@@ -10,6 +10,7 @@ import {
 } from 'typeorm';
 
 import { Clinic } from '../../clinics/entities/clinic.entity';
+
 import { Appointment } from './appointment.entity';
 
 @Entity('appointment_types')

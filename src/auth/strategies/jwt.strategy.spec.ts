@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 
 import { User } from '../entities/user.entity';
 import { ValidRoles } from '../interfaces';
+
 import { JwtStrategy } from './jwt.strategy';
 
 describe('JwtStrategy', () => {

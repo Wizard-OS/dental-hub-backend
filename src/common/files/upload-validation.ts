@@ -2,10 +2,12 @@ import { promises as fs } from 'fs';
 import * as path from 'path';
 
 import { BadRequestException } from '@nestjs/common';
+
 import { find, read } from 'cfb';
 import { fileTypeFromBuffer } from 'file-type';
 
 import { apiMessage } from '../i18n/api-message';
+
 import type { UploadedFile } from './uploaded-file.interface';
 
 export type AllowedUploadKind = 'image' | 'pdf' | 'text' | 'word';

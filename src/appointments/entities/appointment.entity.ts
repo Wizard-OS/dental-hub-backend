@@ -16,6 +16,7 @@ import { Patient } from '../../patients/entities/patient.entity';
 import { Reminder } from '../../reminders/entities/reminder.entity';
 import { AppointmentConfirmationStatus } from '../interfaces/appointment-confirmation-status.enum';
 import { AppointmentStatus } from '../interfaces/AppointmentStatus.enum';
+
 import { AppointmentType } from './appointment-type.entity';
 
 @Entity('appointments')

@@ -9,6 +9,7 @@ import {
 
 import { Auth, GetUser } from '../auth/decorators';
 import { User } from '../auth/entities/user.entity';
+
 import { UserSessionsService } from './user-sessions.service';
 
 @ApiTags('User Sessions')

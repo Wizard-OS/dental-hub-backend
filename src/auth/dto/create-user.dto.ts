@@ -1,4 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+
 import {
   IsEmail,
   IsOptional,
@@ -9,6 +10,7 @@ import {
 import { i18nValidationMessage } from 'nestjs-i18n';
 
 import { MINIMUM_PASSWORD_LENGTH } from '../domain/password-policy';
+
 import { PasswordByteLimit } from './password-bytes.validator';
 
 export class CreateUserDto {

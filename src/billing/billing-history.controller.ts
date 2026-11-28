@@ -12,6 +12,7 @@ import {
   ApiSecurity,
   ApiTags,
 } from '@nestjs/swagger';
+
 import type { Response } from 'express';
 
 import {
@@ -22,6 +23,7 @@ import {
 } from '../auth/decorators';
 import { ClinicPermission } from '../auth/interfaces';
 import { ClinicMembershipRole } from '../clinic-memberships/interfaces/clinic-membership-role.enum';
+
 import { BillingService } from './billing.service';
 
 @ApiTags('Billing')

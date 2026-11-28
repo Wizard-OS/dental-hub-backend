@@ -29,6 +29,7 @@ import { ClinicMembershipRole } from '../clinic-memberships/interfaces/clinic-me
 import { ListQueryDto } from '../common/dtos/list-query.dto';
 import { ApiPaginatedResponse } from '../common/presentation/api-paginated-response';
 import { ClinicAccessContext } from '../patients/services/patient-access.service';
+
 import { CreateTreatmentDto } from './dto/create-treatment.dto';
 import { UpdateTreatmentDto } from './dto/update-treatment.dto';
 import { TreatmentsService } from './treatments.service';

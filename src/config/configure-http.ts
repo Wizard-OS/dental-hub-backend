@@ -1,4 +1,5 @@
 import type { INestApplication } from '@nestjs/common';
+
 import type { Express } from 'express';
 import { json, urlencoded } from 'express';
 import helmet from 'helmet';
@@ -6,6 +7,7 @@ import { I18nValidationPipe } from 'nestjs-i18n';
 
 import { I18nHttpExceptionFilter } from '../common/filters/i18n-http-exception.filter';
 import { I18nResponseInterceptor } from '../common/interceptors/i18n-response.interceptor';
+
 import { getTrustedProxyHops } from './app-module-options';
 import { getEnv } from './env';
 import {

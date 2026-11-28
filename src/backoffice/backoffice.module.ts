@@ -12,6 +12,7 @@ import { MembershipModule } from '../membership/membership.module';
 import { Patient } from '../patients/entities/patient.entity';
 import { Payment } from '../payments/entities/payment.entity';
 import { UserSession } from '../user-sessions/entities/user-session.entity';
+
 import { BackofficeController } from './backoffice.controller';
 import { BackofficeService } from './backoffice.service';
 import { BackofficeClinicsService } from './backoffice-clinics.service';

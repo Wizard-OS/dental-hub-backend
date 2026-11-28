@@ -5,6 +5,7 @@ import { ClinicMembership } from '../clinic-memberships/entities/clinic-membersh
 import { Invoice } from '../invoices/entities/invoice.entity';
 import { Patient } from '../patients/entities/patient.entity';
 import { PatientsModule } from '../patients/patients.module';
+
 import { Treatment } from './entities/treatment.entity';
 import { TreatmentsController } from './treatments.controller';
 import { TreatmentsService } from './treatments.service';

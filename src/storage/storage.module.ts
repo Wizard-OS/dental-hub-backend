@@ -8,6 +8,7 @@ import { Clinic } from '../clinics/entities/clinic.entity';
 import { PatientFile } from '../patient-files/entities/patient-file.entity';
 import { Patient } from '../patients/entities/patient.entity';
 import { PatientsModule } from '../patients/patients.module';
+
 import { PersonalDrive } from './application/personal-drive';
 import { ClinicGoogleDriveOAuthState } from './entities/clinic-google-drive-oauth-state.entity';
 import { ClinicStorageIntegration } from './entities/clinic-storage-integration.entity';

@@ -2,6 +2,7 @@ import { BadRequestException } from '@nestjs/common';
 
 import { ClinicMembershipRole } from '../clinic-memberships/interfaces/clinic-membership-role.enum';
 import { AppointmentAvailabilityService } from '../clinics/appointment-availability.service';
+
 import { AppointmentsService } from './appointments.service';
 import { AppointmentStatus } from './interfaces/AppointmentStatus.enum';
 

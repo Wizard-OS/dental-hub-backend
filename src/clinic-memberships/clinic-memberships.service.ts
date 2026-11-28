@@ -5,11 +5,13 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import { isUUID } from 'class-validator';
 import { Repository } from 'typeorm';
 
 import { apiMessage } from '../common/i18n/api-message';
 import { MembershipService } from '../membership/membership.service';
+
 import { CreateClinicMembershipDto } from './dto/create-clinic-membership.dto';
 import { UpdateClinicMembershipDto } from './dto/update-clinic-membership.dto';
 import { ClinicMembership } from './entities/clinic-membership.entity';

@@ -18,6 +18,7 @@ import {
 } from '@nestjs/swagger';
 
 import { AuthClinic, GetClinicId } from '../auth/decorators';
+
 import { CreateReminderDto } from './dto/create-reminder.dto';
 import { UpdateReminderDto } from './dto/update-reminder.dto';
 import { RemindersService } from './reminders.service';

@@ -8,6 +8,7 @@ import { Patient } from '../patients/entities/patient.entity';
 import { PatientsModule } from '../patients/patients.module';
 import { StorageModule } from '../storage/storage.module';
 import { Treatment } from '../treatments/entities/treatment.entity';
+
 import { PatientFile } from './entities/patient-file.entity';
 import { PatientFilesController } from './patient-files.controller';
 import { PatientFilesService } from './patient-files.service';

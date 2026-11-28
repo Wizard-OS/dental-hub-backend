@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+
 import { isEmail } from 'class-validator';
 import { DataSource, EntityManager } from 'typeorm';
 
@@ -9,6 +10,7 @@ import { ClinicSubscription } from '../../membership/entities/clinic-subscriptio
 import { SubscriptionStatus } from '../../membership/interfaces/subscription-status.enum';
 import { NotificationPreference } from '../../notification-preferences/entities/notification-preference.entity';
 import { withBillingLock } from '../vault/billing-lock';
+
 import { MembershipEmailProvider } from './membership-email.provider';
 
 @Injectable()

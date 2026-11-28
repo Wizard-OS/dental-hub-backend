@@ -6,6 +6,7 @@ import { PatientFilesModule } from '../patient-files/patient-files.module';
 import { Patient } from '../patients/entities/patient.entity';
 import { PatientsModule } from '../patients/patients.module';
 import { Treatment } from '../treatments/entities/treatment.entity';
+
 import { OdontogramEntry } from './entities/odontogram-entry.entity';
 import { OdontogramController } from './odontogram.controller';
 import { OdontogramService } from './odontogram.service';

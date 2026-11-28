@@ -18,6 +18,7 @@ import {
 } from '../auth/decorators';
 import { ClinicPermission } from '../auth/interfaces';
 import { ClinicMembershipRole } from '../clinic-memberships/interfaces/clinic-membership-role.enum';
+
 import { CreateProfessionalSpecialtyDto } from './dto/create-professional-specialty.dto';
 import { UpdateProfessionalSpecialtyDto } from './dto/update-professional-specialty.dto';
 import { ProfessionalSpecialtiesService } from './professional-specialties.service';

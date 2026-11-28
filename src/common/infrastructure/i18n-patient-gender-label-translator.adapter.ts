@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+
 import { I18nService } from 'nestjs-i18n';
 
 import type { PatientGenderLabelTranslator } from '../application/ports/patient-gender-label-translator.port';

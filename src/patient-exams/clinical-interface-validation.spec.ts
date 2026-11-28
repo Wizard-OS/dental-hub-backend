@@ -4,6 +4,7 @@ import { validate } from 'class-validator';
 import { CreateAppointmentTypeDto } from '../appointments/dto/create-appointment-type.dto';
 import { UpdateAppointmentTypeDto } from '../appointments/dto/update-appointment-type.dto';
 import { CreateClinicalRecordDto } from '../clinical-records/dto/create-clinical-record.dto';
+
 import {
   CreatePatientExamDto,
   UpdatePatientExamDto,

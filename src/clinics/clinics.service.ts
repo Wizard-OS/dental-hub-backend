@@ -5,6 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import { isUUID } from 'class-validator';
 import { DataSource, Repository } from 'typeorm';
 
@@ -13,6 +14,7 @@ import { ClinicMembershipRole } from '../clinic-memberships/interfaces/clinic-me
 import { CountriesService } from '../common/countries.service';
 import { apiMessage } from '../common/i18n/api-message';
 import { CountryMetadata } from '../common/interfaces/country-metadata.interface';
+
 import {
   AppointmentAvailabilityService,
   ClinicScheduleContext,

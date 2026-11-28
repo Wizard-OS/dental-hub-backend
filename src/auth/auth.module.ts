@@ -9,6 +9,7 @@ import { ClinicMembership } from '../clinic-memberships/entities/clinic-membersh
 import { getJwtSecret } from '../config/security';
 import { ProfessionalSpecialty } from '../professional-specialties/entities/professional-specialty.entity';
 import { UserSessionsModule } from '../user-sessions/user-sessions.module';
+
 import { AUTH_SECURITY_TRANSACTION } from './application/ports/auth-security-transaction.port';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';

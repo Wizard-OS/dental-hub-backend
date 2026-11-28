@@ -5,6 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import { isUUID } from 'class-validator';
 import { Repository } from 'typeorm';
 
@@ -13,6 +14,7 @@ import { hasClinicPermission } from '../auth/utils/clinic-permissions';
 import { ClinicMembership } from '../clinic-memberships/entities/clinic-membership.entity';
 import { ClinicMembershipRole } from '../clinic-memberships/interfaces/clinic-membership-role.enum';
 import { apiMessage } from '../common/i18n/api-message';
+
 import { AppointmentSettingsPolicy } from './appointment-settings.policy';
 import { UpdateAppointmentSettingsDto } from './dto/update-appointment-settings.dto';
 import { Clinic } from './entities/clinic.entity';

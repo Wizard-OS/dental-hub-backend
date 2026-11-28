@@ -1,8 +1,10 @@
 import { ApiProperty } from '@nestjs/swagger';
+
 import { IsString, MaxLength, MinLength } from 'class-validator';
 import { i18nValidationMessage } from 'nestjs-i18n';
 
 import { MINIMUM_PASSWORD_LENGTH } from '../domain/password-policy';
+
 import { PasswordByteLimit } from './password-bytes.validator';
 
 export class ChangePasswordDto {

@@ -1,4 +1,5 @@
 import { BadRequestException, ForbiddenException } from '@nestjs/common';
+
 import { Repository } from 'typeorm';
 
 import { ClinicalNote } from '../clinical-notes/entities/clinical-note.entity';
@@ -7,6 +8,7 @@ import {
   ClinicAccessContext,
   PatientAccessService,
 } from '../patients/services/patient-access.service';
+
 import { QueryPatientExamsDto } from './dto/query-patient-exams.dto';
 import {
   PatientExam,

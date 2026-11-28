@@ -30,6 +30,7 @@ import { ClinicMembershipRole } from '../clinic-memberships/interfaces/clinic-me
 import { ListQueryDto } from '../common/dtos/list-query.dto';
 import { ApiPaginatedResponse } from '../common/presentation/api-paginated-response';
 import { ClinicAccessContext } from '../patients/services/patient-access.service';
+
 import { AppointmentsService } from './appointments.service';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { CreateAppointmentTypeDto } from './dto/create-appointment-type.dto';

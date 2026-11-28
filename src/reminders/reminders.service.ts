@@ -4,12 +4,14 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import { isUUID } from 'class-validator';
 import { Repository } from 'typeorm';
 
 import { Appointment } from '../appointments/entities/appointment.entity';
 import { apiMessage } from '../common/i18n/api-message';
 import { MessageTemplate } from '../message-templates/entities/message-template.entity';
+
 import { CreateReminderDto } from './dto/create-reminder.dto';
 import { UpdateReminderDto } from './dto/update-reminder.dto';
 import { Reminder } from './entities/reminder.entity';

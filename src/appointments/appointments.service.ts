@@ -6,6 +6,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+
 import { isUUID } from 'class-validator';
 import { ILike, Repository } from 'typeorm';
 
@@ -18,6 +19,7 @@ import {
   ClinicAccessContext,
   PatientAccessService,
 } from '../patients/services/patient-access.service';
+
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { CreateAppointmentTypeDto } from './dto/create-appointment-type.dto';
 import { QueryAgendaAppointmentsDto } from './dto/query-agenda-appointments.dto';
