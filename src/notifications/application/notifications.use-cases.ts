@@ -3,6 +3,7 @@ import type {
   NotificationsRepositoryPort,
   PushDeliveryPort,
   PushPlatform,
+  PushTokenType,
 } from './notifications.port';
 
 export class NoRegisteredPushDevicesError extends Error {
@@ -19,8 +20,13 @@ export class RegisterPushDeviceUseCase {
     userId: string,
     token: string,
     platform: PushPlatform,
+    tokenType: PushTokenType = 'fcm',
   ): Promise<void> {
-    return this.repository.registerPushDevice(userId, { token, platform });
+    return this.repository.registerPushDevice(userId, {
+      token,
+      platform,
+      tokenType,
+    });
   }
 }
 

@@ -23,6 +23,7 @@ describe('NotificationsController', () => {
       'authenticated-user',
       'fcm-token',
       'android',
+      'fcm',
     );
   });
 

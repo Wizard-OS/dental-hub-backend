@@ -1,8 +1,10 @@
 export type PushPlatform = 'android' | 'ios';
+export type PushTokenType = 'fcm' | 'fid';
 
 export interface PushDeviceRegistration {
   token: string;
   platform: PushPlatform;
+  tokenType?: PushTokenType;
 }
 
 export interface NotificationRecord {

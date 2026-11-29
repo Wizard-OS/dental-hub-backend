@@ -14,6 +14,7 @@ import type {
 const invalidRegistrationCodes = new Set([
   'messaging/registration-token-not-registered',
   'messaging/invalid-registration-token',
+  'messaging/installation-id-not-registered',
 ]);
 const multicastLimit = 500;
 
@@ -31,18 +32,22 @@ export class FirebasePushDeliveryAdapter implements PushDeliveryPort {
 
     for (let start = 0; start < devices.length; start += multicastLimit) {
       const batch = devices.slice(start, start + multicastLimit);
-      const response = await this.messaging().sendEachForMulticast({
-        tokens: batch.map((device) => device.token),
-        notification: {
-          title: notification.title,
-          body: notification.body,
-        },
-        data: this.messageData(notification),
-        android: {
-          priority: 'high',
-          notification: { channelId: 'dentalhub_high_importance' },
-        },
-      });
+      const response = await this.messaging().sendEach(
+        batch.map((device) => ({
+          ...(device.tokenType === 'fid'
+            ? { fid: device.token }
+            : { token: device.token }),
+          notification: {
+            title: notification.title,
+            body: notification.body,
+          },
+          data: this.messageData(notification),
+          android: {
+            priority: 'high' as const,
+            notification: { channelId: 'dentalhub_high_importance' },
+          },
+        })),
+      );
 
       response.responses.forEach((result, index) => {
         if (result.success) {

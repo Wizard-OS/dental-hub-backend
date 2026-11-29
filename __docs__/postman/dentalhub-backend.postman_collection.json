@@ -4626,7 +4626,7 @@
             "description": "Register or update this device push token",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"token\": \"{{token}}\",\n  \"platform\": \"android\"\n}",
+              "raw": "{\n  \"token\": \"{{token}}\",\n  \"platform\": \"android\",\n  \"tokenType\": \"fcm\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

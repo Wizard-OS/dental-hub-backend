@@ -29,6 +29,7 @@ export class TypeOrmNotificationsRepository implements NotificationsRepositoryPo
         userId,
         token: registration.token,
         platform: registration.platform,
+        tokenType: registration.tokenType ?? 'fcm',
       },
       ['token'],
     );
@@ -40,7 +41,7 @@ export class TypeOrmNotificationsRepository implements NotificationsRepositoryPo
 
   findPushDevices(userId: string): Promise<PushDeviceRegistration[]> {
     return this.pushDeviceRepository.find({
-      select: { token: true, platform: true },
+      select: { token: true, platform: true, tokenType: true },
       where: { userId },
     });
   }

@@ -13840,6 +13840,15 @@
               "android",
               "ios"
             ]
+          },
+          "tokenType": {
+            "enum": [
+              "fcm",
+              "fid"
+            ],
+            "type": "string",
+            "default": "fcm",
+            "description": "Use fid for Firebase Installation IDs; omit for legacy FCM tokens."
           }
         },
         "required": [

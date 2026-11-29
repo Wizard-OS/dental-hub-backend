@@ -29,7 +29,12 @@ describe('notification use cases', () => {
     );
 
     expect(repository.registeredDevices).toEqual([
-      { userId: 'user-1', token: 'fcm-token', platform: 'android' },
+      {
+        userId: 'user-1',
+        token: 'fcm-token',
+        platform: 'android',
+        tokenType: 'fcm',
+      },
     ]);
     expect(repository.removedDevices).toEqual([
       { userId: 'user-1', token: 'fcm-token' },

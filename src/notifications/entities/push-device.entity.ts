@@ -10,7 +10,10 @@ import {
 } from 'typeorm';
 
 import { User } from '../../auth/entities/user.entity';
-import type { PushPlatform } from '../application/notifications.port';
+import type {
+  PushPlatform,
+  PushTokenType,
+} from '../application/notifications.port';
 
 @Entity('push_devices')
 @Index(['userId'])
@@ -27,6 +30,9 @@ export class PushDevice {
 
   @Column('varchar', { length: 16 })
   platform: PushPlatform;
+
+  @Column('varchar', { length: 8, default: 'fcm' })
+  tokenType: PushTokenType;
 
   @CreateDateColumn({ type: 'timestamp' })
   createdAt: Date;

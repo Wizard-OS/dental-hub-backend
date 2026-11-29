@@ -49,7 +49,12 @@ export class NotificationsController {
     @GetUser('id') userId: string,
     @Body() dto: PushDeviceDto,
   ): Promise<void> {
-    return this.registerPushDevice.execute(userId, dto.token, dto.platform);
+    return this.registerPushDevice.execute(
+      userId,
+      dto.token,
+      dto.platform,
+      dto.tokenType ?? 'fcm',
+    );
   }
 
   @Delete('push-devices')
