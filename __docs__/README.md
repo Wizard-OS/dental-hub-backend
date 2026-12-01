@@ -3,6 +3,7 @@
 ## Guías operativas
 
 - [Crear una clínica y un doctor](clinic-and-doctor-setup.md): flujo actual de la API con ejemplos de requests, roles, permisos y verificación de acceso.
+- [Refactor NestJS](nestjs-refactor.md): responsabilidades, interfaces de módulos y comprobaciones de compatibilidad.
 
 ## Proposito
 

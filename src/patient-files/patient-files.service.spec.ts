@@ -10,6 +10,7 @@ import { PatientFile } from './entities/patient-file.entity';
 import { PatientFileStorageStatus } from './interfaces/patient-file-storage-status.enum';
 import { PatientFileSyncSource } from './interfaces/patient-file-sync-source.enum';
 import { PatientFileType } from './interfaces/patient-file-type.enum';
+import { PatientFileUploadService } from './patient-file-upload.service';
 import { PatientFilesService } from './patient-files.service';
 
 describe('PatientFilesService storage lifecycle', () => {
@@ -70,6 +71,12 @@ describe('PatientFilesService storage lifecycle', () => {
         findPatientInClinic: jest.fn().mockResolvedValue(patient),
         assertRelationsForPatient: jest.fn().mockResolvedValue(undefined),
       } as never,
+      new PatientFileUploadService(
+        patientFileRepository as never,
+        storageService as never,
+      ),
+      {} as never,
+      {} as never,
     );
   });
 

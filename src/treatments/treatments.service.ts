@@ -12,7 +12,6 @@ import { ClinicMembership } from '../clinic-memberships/entities/clinic-membersh
 import { ListQueryDto } from '../common/dtos/list-query.dto';
 import { apiMessage } from '../common/i18n/api-message';
 import { Invoice } from '../invoices/entities/invoice.entity';
-import { Patient } from '../patients/entities/patient.entity';
 import {
   ClinicAccessContext,
   PatientAccessService,
@@ -27,9 +26,6 @@ export class TreatmentsService {
   constructor(
     @InjectRepository(Treatment)
     private readonly treatmentRepository: Repository<Treatment>,
-
-    @InjectRepository(Patient)
-    private readonly patientRepository: Repository<Patient>,
 
     @InjectRepository(ClinicMembership)
     private readonly clinicMembershipRepository: Repository<ClinicMembership>,
@@ -179,21 +175,6 @@ export class TreatmentsService {
     return {
       message: apiMessage('api.messages.treatment_archived', { id: id }),
     };
-  }
-
-  private async assertPatientInClinic(patientId: string, clinicId: string) {
-    const patient = await this.patientRepository.findOne({
-      where: { id: patientId, clinicId },
-      select: { id: true },
-    });
-
-    if (!patient) {
-      throw new BadRequestException(
-        apiMessage(
-          'api.messages.patient_does_not_belong_to_the_requested_clinic',
-        ),
-      );
-    }
   }
 
   private async assertDoctorInClinic(doctorId: string, clinicId: string) {

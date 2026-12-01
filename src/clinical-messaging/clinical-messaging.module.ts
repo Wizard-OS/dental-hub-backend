@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { Patient } from '../patients/entities/patient.entity';
+import { TokenEncryptionModule } from '../storage/token-encryption.module';
 import { TokenEncryptionService } from '../storage/token-encryption.service';
 
 import { MessagingConnections } from './application/connections.use-cases';
@@ -23,6 +24,7 @@ import { MessagingConversationsController } from './presentation/messaging-conve
 
 @Module({
   imports: [
+    TokenEncryptionModule,
     TypeOrmModule.forFeature([
       MessagingConnectionEntity,
       ContactPreferenceEntity,
@@ -48,7 +50,6 @@ import { MessagingConversationsController } from './presentation/messaging-conve
       ) => new MessagingConversations(repository, patients),
       inject: [TypeOrmConversationsRepository, TypeOrmConnectionsRepository],
     },
-    TokenEncryptionService,
     {
       provide: MessagingCredentialsCipher,
       useFactory: (encryption: TokenEncryptionService) =>
@@ -72,11 +73,6 @@ import { MessagingConversationsController } from './presentation/messaging-conve
         ProviderConnectionVerifier,
       ],
     },
-  ],
-  exports: [
-    MessagingConnections,
-    TypeOrmConnectionsRepository,
-    MessagingCredentialsCipher,
   ],
 })
 export class ClinicalMessagingModule {}

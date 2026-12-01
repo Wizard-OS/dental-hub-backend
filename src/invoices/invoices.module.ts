@@ -15,6 +15,5 @@ import { InvoicesService } from './invoices.service';
   imports: [
     TypeOrmModule.forFeature([Invoice, InvoiceItem, Patient, Treatment]),
   ],
-  exports: [TypeOrmModule],
 })
 export class InvoicesModule {}

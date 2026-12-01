@@ -12,6 +12,5 @@ import { PaymentsService } from './payments.service';
   controllers: [PaymentsController],
   providers: [PaymentsService],
   imports: [TypeOrmModule.forFeature([Payment, Invoice, Treatment])],
-  exports: [TypeOrmModule],
 })
 export class PaymentsModule {}

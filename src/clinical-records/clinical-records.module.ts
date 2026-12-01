@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
-import { Patient } from '../patients/entities/patient.entity';
 import { PatientsModule } from '../patients/patients.module';
 
 import { ClinicalRecordsController } from './clinical-records.controller';
@@ -11,10 +10,6 @@ import { ClinicalRecord } from './entities/clinical-record.entity';
 @Module({
   controllers: [ClinicalRecordsController],
   providers: [ClinicalRecordsService],
-  imports: [
-    PatientsModule,
-    TypeOrmModule.forFeature([ClinicalRecord, Patient]),
-  ],
-  exports: [TypeOrmModule],
+  imports: [PatientsModule, TypeOrmModule.forFeature([ClinicalRecord])],
 })
 export class ClinicalRecordsModule {}

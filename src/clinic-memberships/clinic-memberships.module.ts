@@ -11,6 +11,5 @@ import { ClinicMembership } from './entities/clinic-membership.entity';
   controllers: [ClinicMembershipsController],
   providers: [ClinicMembershipsService],
   imports: [MembershipModule, TypeOrmModule.forFeature([ClinicMembership])],
-  exports: [TypeOrmModule, ClinicMembershipsService],
 })
 export class ClinicMembershipsModule {}

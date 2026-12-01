@@ -5,14 +5,9 @@ import {
   OnApplicationShutdown,
 } from '@nestjs/common';
 
-import { DataSource } from 'typeorm';
-
 import { getEnv } from '../config/env';
-import { ClinicSubscription } from '../membership/entities/clinic-subscription.entity';
 
-import { BillingService } from './billing.service';
-import { MembershipRemindersService } from './notifications/membership-reminders.service';
-import { MembershipRenewalsService } from './vault/membership-renewals.service';
+import { MembershipMaintenanceService } from './membership-maintenance.service';
 
 @Injectable()
 export class MembershipWorker
@@ -20,14 +15,9 @@ export class MembershipWorker
 {
   private timer?: NodeJS.Timeout;
   private active?: Promise<void>;
-  private readonly logger = new Logger(MembershipWorker.name);
+  private readonly logger = new Logger('MembershipWorker');
 
-  constructor(
-    private readonly db: DataSource,
-    private readonly billing: BillingService,
-    private readonly renewals: MembershipRenewalsService,
-    private readonly reminders: MembershipRemindersService,
-  ) {}
+  constructor(private readonly maintenance: MembershipMaintenanceService) {}
 
   onApplicationBootstrap() {
     if (
@@ -52,7 +42,8 @@ export class MembershipWorker
   runOnce() {
     if (this.active) return this.active;
 
-    this.active = this.tick()
+    this.active = this.maintenance
+      .tick()
       .catch(() => {
         this.logger.error(
           'Membership worker failed; durable jobs will be retried',
@@ -63,45 +54,5 @@ export class MembershipWorker
       });
 
     return this.active;
-  }
-
-  private async tick() {
-    await this.renewals.processDue();
-
-    if (getEnv('PAYPAL_CLIENT_ID') && getEnv('PAYPAL_CLIENT_SECRET')) {
-      const subscriptions = await this.db
-        .getRepository(ClinicSubscription)
-        .createQueryBuilder('s')
-        .where('s.billingMode = :mode AND s.billingProvider = :provider', {
-          mode: 'subscription',
-          provider: 'paypal',
-        })
-        .andWhere('s.status IN (:...statuses)', {
-          statuses: [
-            'trialing',
-            'active',
-            'incomplete',
-            'past_due',
-            'suspended',
-          ],
-        })
-        .andWhere(
-          '(s.lastWebhookProcessedAt IS NULL OR s.lastWebhookProcessedAt < :cutoff)',
-          { cutoff: new Date(Date.now() - 5 * 60000) },
-        )
-        .orderBy('s.lastWebhookProcessedAt', 'ASC', 'NULLS FIRST')
-        .take(50)
-        .getMany();
-
-      for (const sub of subscriptions) {
-        try {
-          await this.billing.confirm(sub.clinicId);
-        } catch {
-          this.logger.warn(`Could not reconcile membership ${sub.id}`);
-        }
-      }
-    }
-
-    await this.reminders.processDue();
   }
 }

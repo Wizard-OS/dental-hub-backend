@@ -18,6 +18,5 @@ import { PatientAssignmentsService } from './patient-assignments.service';
       ClinicMembership,
     ]),
   ],
-  exports: [TypeOrmModule, PatientAssignmentsService],
 })
 export class PatientAssignmentsModule {}

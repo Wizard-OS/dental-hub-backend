@@ -18,6 +18,6 @@ import { Clinic } from './entities/clinic.entity';
     AppointmentSettingsPolicy,
   ],
   imports: [CommonModule, TypeOrmModule.forFeature([Clinic, ClinicMembership])],
-  exports: [TypeOrmModule, ClinicsService, AppointmentAvailabilityService],
+  exports: [AppointmentAvailabilityService],
 })
 export class ClinicsModule {}

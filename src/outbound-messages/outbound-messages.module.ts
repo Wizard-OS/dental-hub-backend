@@ -20,6 +20,6 @@ import { OutboundMessagesService } from './outbound-messages.service';
   ],
   controllers: [OutboundMessagesController],
   providers: [OutboundMessagesService],
-  exports: [TypeOrmModule, OutboundMessagesService],
+  exports: [OutboundMessagesService],
 })
 export class OutboundMessagesModule {}

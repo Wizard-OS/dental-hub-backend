@@ -34,6 +34,6 @@ import { MembershipPlanAssignmentService } from './membership-plan-assignment.se
       PatientFile,
     ]),
   ],
-  exports: [TypeOrmModule, MembershipService],
+  exports: [MembershipService],
 })
 export class MembershipModule {}

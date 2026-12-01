@@ -18,6 +18,7 @@ import { CreatePaymentDto } from './dto/create-payment.dto';
 import { UpdatePaymentDto } from './dto/update-payment.dto';
 import { VoidPaymentDto } from './dto/void-payment.dto';
 import { Payment } from './entities/payment.entity';
+import { applyPaymentInvoiceStatus } from './payment-invoice-status';
 
 @Injectable()
 export class PaymentsService {
@@ -252,19 +253,8 @@ export class PaymentsService {
     if (!invoice || invoice.status === InvoiceStatus.CANCELLED) return;
 
     const paidAmount = await this.getPaidAmount(invoiceId);
-    const total = Number(invoice.totalAmount);
 
-    if (paidAmount >= total && total > 0) {
-      invoice.status = InvoiceStatus.PAID;
-    } else if (paidAmount > 0) {
-      invoice.status = InvoiceStatus.PARTIALLY_PAID;
-    } else if (invoice.status === InvoiceStatus.ACCEPTED) {
-      invoice.status = InvoiceStatus.ACCEPTED;
-    } else if (invoice.dueAt && new Date(invoice.dueAt) < new Date()) {
-      invoice.status = InvoiceStatus.OVERDUE;
-    } else {
-      invoice.status = InvoiceStatus.PENDING;
-    }
+    applyPaymentInvoiceStatus(invoice, paidAmount);
 
     await this.invoiceRepository.save(invoice);
   }

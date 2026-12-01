@@ -17,6 +17,5 @@ import { TreatmentsService } from './treatments.service';
     PatientsModule,
     TypeOrmModule.forFeature([Treatment, Patient, ClinicMembership, Invoice]),
   ],
-  exports: [TypeOrmModule],
 })
 export class TreatmentsModule {}

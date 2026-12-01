@@ -9,6 +9,7 @@ import type { LockedAuthSecurityAccount } from './application/ports/auth-securit
 import { AuthService } from './auth.service';
 import { User } from './entities/user.entity';
 import { ValidRoles } from './interfaces';
+import { PasswordResetService } from './password-reset.service';
 import { PasswordHasherService } from './services/password-hasher.service';
 import { PasswordResetOtpService } from './services/password-reset-otp.service';
 
@@ -217,9 +218,14 @@ describe('AuthService password reset', () => {
       jwtService as never,
       userSessionsService as never,
       new PasswordHasherService(),
-      new PasswordResetOtpService(),
-      { configured: false, sendCode: jest.fn() },
       securityTransactions as never,
+      new PasswordResetService(
+        userRepository as never,
+        new PasswordHasherService(),
+        new PasswordResetOtpService(),
+        { configured: false, sendCode: jest.fn() },
+        securityTransactions as never,
+      ),
     );
   });
 

@@ -9,6 +9,6 @@ import { UserSessionsService } from './user-sessions.service';
   controllers: [UserSessionsController],
   providers: [UserSessionsService],
   imports: [TypeOrmModule.forFeature([UserSession])],
-  exports: [TypeOrmModule, UserSessionsService],
+  exports: [UserSessionsService],
 })
 export class UserSessionsModule {}

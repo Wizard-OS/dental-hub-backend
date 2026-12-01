@@ -19,6 +19,11 @@ import { CreateInvoiceItemDto } from './dto/create-invoice-item.dto';
 import { UpdateInvoiceDto } from './dto/update-invoice.dto';
 import { Invoice } from './entities/invoice.entity';
 import { InvoiceItem } from './entities/invoice-item.entity';
+import {
+  computeLineTotal,
+  computeTotals,
+  resolveInvoiceStatus,
+} from './invoice-calculations';
 import { InvoiceStatus } from './InvoiceStatus/InvoiceStatus.enum';
 
 @Injectable()
@@ -50,7 +55,7 @@ export class InvoicesService {
       );
     }
 
-    const { subtotal, totalAmount } = this.computeTotals(dto);
+    const { subtotal, totalAmount } = computeTotals(dto);
 
     try {
       const invoice = this.invoiceRepository.create({
@@ -68,7 +73,7 @@ export class InvoicesService {
           this.invoiceItemRepository.create({
             ...item,
             invoiceId: savedInvoice.id,
-            lineTotal: this.computeLineTotal(item.qty, item.unitPrice),
+            lineTotal: computeLineTotal(item.qty, item.unitPrice),
           }),
         );
 
@@ -95,7 +100,7 @@ export class InvoicesService {
     });
 
     return {
-      items: invoices.map((invoice) => this.resolveInvoiceStatus(invoice)),
+      items: invoices.map((invoice) => resolveInvoiceStatus(invoice)),
       total,
       limit: pagination.limit,
       offset: pagination.offset,
@@ -123,7 +128,7 @@ export class InvoicesService {
       );
     }
 
-    return this.resolveInvoiceStatus(invoice);
+    return resolveInvoiceStatus(invoice);
   }
 
   async update(clinicId: string, id: string, dto: UpdateInvoiceDto) {
@@ -152,13 +157,13 @@ export class InvoicesService {
       totalAmount: dto.totalAmount ?? invoice.totalAmount,
     };
 
-    const { subtotal, totalAmount } = this.computeTotals(merged);
+    const { subtotal, totalAmount } = computeTotals(merged);
 
     Object.assign(invoice, dto, { subtotal, totalAmount });
 
     const savedInvoice = await this.invoiceRepository.save(invoice);
 
-    return this.resolveInvoiceStatus(savedInvoice);
+    return resolveInvoiceStatus(savedInvoice);
   }
 
   async remove(clinicId: string, id: string) {
@@ -182,7 +187,7 @@ export class InvoicesService {
     const item = this.invoiceItemRepository.create({
       ...dto,
       invoiceId: invoice.id,
-      lineTotal: this.computeLineTotal(dto.qty, dto.unitPrice),
+      lineTotal: computeLineTotal(dto.qty, dto.unitPrice),
     });
 
     await this.invoiceItemRepository.save(item);
@@ -218,7 +223,7 @@ export class InvoicesService {
 
     if (!invoice) return;
 
-    const resolved = this.resolveInvoiceStatus(invoice);
+    const resolved = resolveInvoiceStatus(invoice);
 
     await this.invoiceRepository.update(invoiceId, { status: resolved.status });
   }
@@ -241,81 +246,6 @@ export class InvoicesService {
     await this.invoiceRepository.save(invoice);
 
     return await this.findOne(clinicId, invoiceId);
-  }
-
-  private computeLineTotal(qty: number, unitPrice: string) {
-    return (qty * Number(unitPrice)).toFixed(2);
-  }
-
-  private computeTotals(input: {
-    subtotal: string;
-    discount: string;
-    tax: string;
-    totalAmount: string;
-    items?: { qty: number; unitPrice: string }[];
-  }) {
-    const subtotalFromItems =
-      input.items?.reduce(
-        (acc, item) => acc + item.qty * Number(item.unitPrice),
-        0,
-      ) ?? Number(input.subtotal);
-
-    const subtotal = subtotalFromItems.toFixed(2);
-    const totalRaw =
-      subtotalFromItems - Number(input.discount) + Number(input.tax);
-    const totalAmount = totalRaw.toFixed(2);
-
-    return {
-      subtotal,
-      totalAmount,
-    };
-  }
-
-  private resolveInvoiceStatus(invoice: Invoice) {
-    if (
-      [
-        InvoiceStatus.CANCELLED,
-        InvoiceStatus.DRAFT,
-        InvoiceStatus.SENT,
-        InvoiceStatus.REJECTED,
-        InvoiceStatus.EXPIRED,
-      ].includes(invoice.status)
-    ) {
-      return invoice;
-    }
-
-    const paidAmount = invoice.payments?.reduce(
-      (acc, payment) => acc + (payment.voidedAt ? 0 : Number(payment.amount)),
-      0,
-    );
-
-    const total = Number(invoice.totalAmount);
-
-    if (paidAmount >= total && total > 0) {
-      invoice.status = InvoiceStatus.PAID;
-
-      return invoice;
-    }
-
-    if (paidAmount > 0 && paidAmount < total) {
-      invoice.status = InvoiceStatus.PARTIALLY_PAID;
-
-      return invoice;
-    }
-
-    if (invoice.status === InvoiceStatus.ACCEPTED) {
-      return invoice;
-    }
-
-    if (invoice.dueAt && new Date(invoice.dueAt) < new Date()) {
-      invoice.status = InvoiceStatus.OVERDUE;
-
-      return invoice;
-    }
-
-    invoice.status = InvoiceStatus.PENDING;
-
-    return invoice;
   }
 
   private ensureClinicScope(headerClinicId: string, bodyClinicId?: string) {

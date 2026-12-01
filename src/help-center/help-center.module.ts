@@ -9,6 +9,5 @@ import { HelpCenterService } from './help-center.service';
   controllers: [HelpCenterController],
   providers: [HelpCenterService],
   imports: [TypeOrmModule.forFeature([SupportRequest])],
-  exports: [TypeOrmModule],
 })
 export class HelpCenterModule {}

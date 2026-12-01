@@ -1,3 +1,27 @@
+const {
+  PersonalDriveChangeReconciler,
+} = require('../dist/storage/infrastructure/personal-drive-change-reconciler');
+const {
+  PersonalDriveClient,
+} = require('../dist/storage/infrastructure/personal-drive-client');
+const {
+  PersonalDriveConnections,
+} = require('../dist/storage/infrastructure/personal-drive-connections');
+const {
+  PersonalDriveFiles,
+} = require('../dist/storage/infrastructure/personal-drive-files');
+const {
+  PersonalDriveTransfers,
+} = require('../dist/storage/infrastructure/personal-drive-transfers');
+const {
+  PersonalDriveMigration,
+} = require('../dist/storage/infrastructure/personal-drive-migration');
+const {
+  PersonalDriveSynchronization,
+} = require('../dist/storage/infrastructure/personal-drive-synchronization');
+const {
+  PersonalDriveWatches,
+} = require('../dist/storage/infrastructure/personal-drive-watches');
 // Run after building: node --test __test__/personal-google-drive.test.cjs
 const { test, mock } = require('node:test');
 const assert = require('node:assert/strict');
@@ -87,19 +111,60 @@ function personal(options = {}) {
     canManagePatients: () => true,
     canViewAllPatients: () => false,
   };
-  const service = new PersonalDriveStorage(
+  const client = new PersonalDriveClient(integrations, tokens, verifier);
+  client.drive = mock.fn(async () => options.drive);
+  const watches = new PersonalDriveWatches(integrations);
+  const connections = new PersonalDriveConnections(
     integrations,
     files,
-    patients,
-    migrations,
-    legacy,
     tokens,
-    verifier,
     provider,
-    access,
+    client,
+    watches,
   );
-  service.drive = mock.fn(async () => options.drive);
-  return { service, integrations, credentials, files, patients };
+  const driveFiles = new PersonalDriveFiles(files, legacy, provider, client);
+  const transfers = new PersonalDriveTransfers(
+    files,
+    patients,
+    provider,
+    client,
+  );
+  const migration = new PersonalDriveMigration(
+    integrations,
+    files,
+    migrations,
+    access,
+    client,
+    driveFiles,
+    transfers,
+  );
+  const reconciler = new PersonalDriveChangeReconciler(files, patients, client);
+  const synchronization = new PersonalDriveSynchronization(
+    integrations,
+    client,
+    watches,
+    reconciler,
+  );
+  const service = new PersonalDriveStorage(
+    client,
+    connections,
+    driveFiles,
+    transfers,
+    migration,
+    synchronization,
+  );
+  return {
+    service,
+    client,
+    transfers,
+    migration,
+    synchronization,
+    reconciler,
+    integrations,
+    credentials,
+    files,
+    patients,
+  };
 }
 
 async function withCodeExchange(tokens, action) {
@@ -462,8 +527,8 @@ test('Drive file edits update the patient record and retain the previous revisio
       get: async ({ fileId }) => ({ data: folderData[fileId] }),
     },
   };
-  const { service } = personal({ drive, files, patients });
-  const result = await service.applyDriveChange(
+  const { reconciler } = personal({ drive, files, patients });
+  const result = await reconciler.applyDriveChange(
     {
       id: 'integration-a',
       rootFolderId: 'root',
@@ -606,8 +671,8 @@ test('Drive changes outside the managed patient tree are flagged and not synced'
       get: async () => ({ data: { id: 'random-folder', name: 'My Drive' } }),
     },
   };
-  const { service } = personal({ drive, files, patients });
-  const result = await service.applyDriveChange(
+  const { reconciler } = personal({ drive, files, patients });
+  const result = await reconciler.applyDriveChange(
     { id: 'integration-a', rootFolderId: 'root' },
     drive,
     {
@@ -645,8 +710,8 @@ test('Drive-side deletion preserves the patient record for review', async () => 
     save: mock.fn(async (value) => value),
     create: (value) => value,
   };
-  const { service } = personal({ files });
-  await service.applyDriveChange(
+  const { reconciler } = personal({ files });
+  await reconciler.applyDriveChange(
     { id: 'integration-a', rootFolderId: 'root' },
     {},
     { fileId: 'drive-file-a', removed: true },
@@ -740,9 +805,9 @@ test('legacy Drive downloads still resolve the existing clinic integration', asy
 });
 
 test('Drive revocation becomes a reconnect error rather than an app-session 401', async () => {
-  const { service, credentials, integrations } = personal();
+  const { client, credentials, integrations } = personal();
   await assert.rejects(
-    service.withDrive(credentials, async () => {
+    client.withDrive(credentials, async () => {
       throw { response: { status: HttpStatus.UNAUTHORIZED } };
     }),
     (error) =>
@@ -753,9 +818,9 @@ test('Drive revocation becomes a reconnect error rather than an app-session 401'
 });
 
 test('Drive quota/access failures are actionable without a storage fallback', async () => {
-  const { service, credentials } = personal();
+  const { client, credentials } = personal();
   await assert.rejects(
-    service.withDrive(credentials, async () => {
+    client.withDrive(credentials, async () => {
       throw { response: { status: HttpStatus.FORBIDDEN } };
     }),
     (error) => error.getResponse().code === 'DRIVE_ACCESS_DENIED',
@@ -763,7 +828,7 @@ test('Drive quota/access failures are actionable without a storage fallback', as
 });
 
 test('disconnect clears credentials but does not trash Google files', async () => {
-  const { service, integrations } = personal();
+  const { service, client, integrations } = personal();
   await service.disconnect('user-a');
   assert.deepEqual(integrations.update.mock.calls[0].arguments, [
     { userId: 'user-a' },
@@ -778,7 +843,7 @@ test('disconnect clears credentials but does not trash Google files', async () =
       driveWatchExpiresAt: null,
     },
   ]);
-  assert.equal(service.drive.mock.callCount(), 0);
+  assert.equal(client.drive.mock.callCount(), 0);
 });
 
 test('disconnect requires backup confirmation when patient attachments remain', async () => {
@@ -875,15 +940,26 @@ function migrationFixture(file, allow = true, failCommit = false) {
     },
     canManageClinical: () => true,
   };
-  const { service } = personal({ files, migrations, access });
-  service.migrationStatus = async () => ({ remaining: 0, hasMore: false });
-  service.upload = mock.fn(async () => ({
+  const { service, transfers, migration } = personal({
+    files,
+    migrations,
+    access,
+  });
+  migration.migrationStatus = async () => ({ remaining: 0, hasMore: false });
+  transfers.upload = mock.fn(async () => ({
     storageProvider: 'google_drive',
     storageIntegrationId: 'integration-a',
     driveFileId: 'uploaded',
     url: '/patient-files/file/download',
   }));
-  return { service, finishes, updated, photoUpdates };
+  return {
+    service,
+    transfers,
+    migration,
+    finishes,
+    updated,
+    photoUpdates,
+  };
 }
 
 test('migration commits verified target references and avatar links before removing local source', async () => {
@@ -925,7 +1001,7 @@ test('missing source files leave references intact and persist a retriable failu
     patientId: 'patient',
     storageProvider: 'local',
   };
-  const { service, finishes, updated } = migrationFixture(file);
+  const { service, transfers, finishes, updated } = migrationFixture(file);
   await service.migrate(
     'user-a',
     { clinicId: 'clinic', membershipId: 'membership-a', role: 'owner' },
@@ -933,11 +1009,11 @@ test('missing source files leave references intact and persist a retriable failu
   );
   assert.equal(finishes[0].status, 'failed');
   assert.equal(updated.length, 0);
-  assert.equal(service.upload.mock.callCount(), 0);
+  assert.equal(transfers.upload.mock.callCount(), 0);
 });
 
 test('migration checks current patient access before reading or uploading any content', async () => {
-  const { service, finishes, updated } = migrationFixture(
+  const { service, transfers, finishes, updated } = migrationFixture(
     { id: 'file', patientId: 'patient' },
     false,
   );
@@ -948,7 +1024,7 @@ test('migration checks current patient access before reading or uploading any co
   );
   assert.equal(finishes[0].status, 'skipped');
   assert.equal(updated.length, 0);
-  assert.equal(service.upload.mock.callCount(), 0);
+  assert.equal(transfers.upload.mock.callCount(), 0);
 });
 
 test('Google verifier rejects unverified email, expired or invalid signed tokens', async () => {
@@ -1017,7 +1093,7 @@ test('a failed migration database commit retains the local original for retry', 
 
 test('migration eligibility excludes unknown ownership and already migrated files', async () => {
   let query;
-  const { service } = personal({
+  const { migration } = personal({
     files: {
       find: async (options) => {
         query = options;
@@ -1025,7 +1101,7 @@ test('migration eligibility excludes unknown ownership and already migrated file
       },
     },
   });
-  await service.migrationCandidates('user-a', 'clinic-a');
+  await migration.migrationCandidates('user-a', 'clinic-a');
   assert.equal(query.where.uploadedByUserId, 'user-a');
   assert.equal(query.where.patient.clinicId, 'clinic-a');
   assert.equal(query.where.storageStatus, 'available');

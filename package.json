@@ -37,7 +37,8 @@
     "openapi:export": "node scripts/export-openapi.mjs",
     "test:google-drive": "pnpm run build && node --test __test__/personal-google-drive.test.cjs",
     "test:e2e:isolated": "node scripts/test-security-e2e.mjs",
-    "notifications:smoke": "pnpm run build && node dist/notifications/cli/send-push-smoke.js"
+    "notifications:smoke": "pnpm run build && node dist/notifications/cli/send-push-smoke.js",
+    "contracts:check": "node scripts/check-contracts.mjs"
   },
   "dependencies": {
     "@nestjs/common": "12.0.4",

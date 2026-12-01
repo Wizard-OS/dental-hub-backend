@@ -10,7 +10,6 @@ import { Repository } from 'typeorm';
 
 import { ListQueryDto } from '../common/dtos/list-query.dto';
 import { apiMessage } from '../common/i18n/api-message';
-import { Patient } from '../patients/entities/patient.entity';
 import {
   ClinicAccessContext,
   PatientAccessService,
@@ -25,9 +24,6 @@ export class ClinicalRecordsService {
   constructor(
     @InjectRepository(ClinicalRecord)
     private readonly clinicalRecordRepository: Repository<ClinicalRecord>,
-
-    @InjectRepository(Patient)
-    private readonly patientRepository: Repository<Patient>,
 
     private readonly patientAccessService: PatientAccessService,
   ) {}
@@ -162,20 +158,5 @@ export class ClinicalRecordsService {
     return {
       message: apiMessage('api.messages.clinical_record_removed', { id: id }),
     };
-  }
-
-  private async assertPatientInClinic(patientId: string, clinicId: string) {
-    const patient = await this.patientRepository.findOne({
-      where: { id: patientId, clinicId },
-      select: { id: true },
-    });
-
-    if (!patient) {
-      throw new BadRequestException(
-        apiMessage(
-          'api.messages.patient_does_not_belong_to_the_requested_clinic',
-        ),
-      );
-    }
   }
 }

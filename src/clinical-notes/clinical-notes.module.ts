@@ -15,6 +15,5 @@ import { ClinicalNote } from './entities/clinical-note.entity';
     PatientsModule,
     TypeOrmModule.forFeature([ClinicalNote, ClinicalRecord]),
   ],
-  exports: [TypeOrmModule],
 })
 export class ClinicalNotesModule {}

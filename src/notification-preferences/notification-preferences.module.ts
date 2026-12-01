@@ -9,6 +9,5 @@ import { NotificationPreferencesService } from './notification-preferences.servi
   controllers: [NotificationPreferencesController],
   providers: [NotificationPreferencesService],
   imports: [TypeOrmModule.forFeature([NotificationPreference])],
-  exports: [TypeOrmModule, NotificationPreferencesService],
 })
 export class NotificationPreferencesModule {}

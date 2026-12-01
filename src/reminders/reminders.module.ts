@@ -12,6 +12,5 @@ import { RemindersService } from './reminders.service';
   controllers: [RemindersController],
   providers: [RemindersService],
   imports: [TypeOrmModule.forFeature([Reminder, Appointment, MessageTemplate])],
-  exports: [TypeOrmModule],
 })
 export class RemindersModule {}

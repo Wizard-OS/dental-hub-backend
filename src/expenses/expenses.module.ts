@@ -9,6 +9,5 @@ import { ExpensesService } from './expenses.service';
   imports: [TypeOrmModule.forFeature([Expense])],
   controllers: [ExpensesController],
   providers: [ExpensesService],
-  exports: [TypeOrmModule, ExpensesService],
 })
 export class ExpensesModule {}

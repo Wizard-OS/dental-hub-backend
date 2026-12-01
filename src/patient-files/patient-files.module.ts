@@ -10,13 +10,22 @@ import { StorageModule } from '../storage/storage.module';
 import { Treatment } from '../treatments/entities/treatment.entity';
 
 import { PatientFile } from './entities/patient-file.entity';
+import { PatientFileAccessService } from './patient-file-access.service';
+import { PatientFileMaintenanceService } from './patient-file-maintenance.service';
+import { PatientFileUploadService } from './patient-file-upload.service';
 import { PatientFilesController } from './patient-files.controller';
 import { PatientFilesService } from './patient-files.service';
 import { PatientFileScopeService } from './services/patient-file-scope.service';
 
 @Module({
   controllers: [PatientFilesController],
-  providers: [PatientFilesService, PatientFileScopeService],
+  providers: [
+    PatientFileAccessService,
+    PatientFileMaintenanceService,
+    PatientFileUploadService,
+    PatientFilesService,
+    PatientFileScopeService,
+  ],
   imports: [
     MembershipModule,
     StorageModule,
@@ -29,6 +38,6 @@ import { PatientFileScopeService } from './services/patient-file-scope.service';
       Treatment,
     ]),
   ],
-  exports: [TypeOrmModule, PatientFilesService],
+  exports: [PatientFilesService],
 })
 export class PatientFilesModule {}

@@ -14,6 +14,5 @@ import { MessageTemplatesService } from './message-templates.service';
   ],
   controllers: [MessageTemplatesController],
   providers: [MessageTemplatesService],
-  exports: [TypeOrmModule, MessageTemplatesService],
 })
 export class MessageTemplatesModule {}

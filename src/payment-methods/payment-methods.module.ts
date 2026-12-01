@@ -9,6 +9,5 @@ import { PaymentMethodsService } from './payment-methods.service';
   controllers: [PaymentMethodsController],
   providers: [PaymentMethodsService],
   imports: [TypeOrmModule.forFeature([PaymentMethod])],
-  exports: [TypeOrmModule, PaymentMethodsService],
 })
 export class PaymentMethodsModule {}

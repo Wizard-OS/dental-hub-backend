@@ -25,6 +25,5 @@ import { OdontogramPdfService } from './odontogram-pdf.service';
       Treatment,
     ]),
   ],
-  exports: [TypeOrmModule],
 })
 export class OdontogramModule {}

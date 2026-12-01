@@ -9,6 +9,5 @@ import { ProfessionalSpecialtiesService } from './professional-specialties.servi
   imports: [TypeOrmModule.forFeature([ProfessionalSpecialty])],
   controllers: [ProfessionalSpecialtiesController],
   providers: [ProfessionalSpecialtiesService],
-  exports: [ProfessionalSpecialtiesService, TypeOrmModule],
 })
 export class ProfessionalSpecialtiesModule {}

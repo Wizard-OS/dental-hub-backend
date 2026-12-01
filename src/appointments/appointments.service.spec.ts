@@ -3,6 +3,9 @@ import { BadRequestException } from '@nestjs/common';
 import { ClinicMembershipRole } from '../clinic-memberships/interfaces/clinic-membership-role.enum';
 import { AppointmentAvailabilityService } from '../clinics/appointment-availability.service';
 
+import { AppointmentQueriesService } from './appointment-queries.service';
+import { AppointmentScopeService } from './appointment-scope.service';
+import { AppointmentTypesService } from './appointment-types.service';
 import { AppointmentsService } from './appointments.service';
 import { AppointmentStatus } from './interfaces/AppointmentStatus.enum';
 
@@ -79,11 +82,26 @@ describe('AppointmentsService availability validation', () => {
     };
     const service = new AppointmentsService(
       appointmentRepository as never,
-      {} as never,
-      patientRepository as never,
-      clinicMembershipRepository as never,
       patientAccessService as never,
       availabilityService,
+      new AppointmentScopeService(
+        appointmentRepository as never,
+        {} as never,
+        patientRepository as never,
+        clinicMembershipRepository as never,
+      ),
+      new AppointmentQueriesService(
+        appointmentRepository as never,
+        patientAccessService as never,
+        availabilityService,
+        new AppointmentScopeService(
+          appointmentRepository as never,
+          {} as never,
+          patientRepository as never,
+          clinicMembershipRepository as never,
+        ),
+      ),
+      new AppointmentTypesService({} as never),
     );
 
     return { service, appointmentRepository, overlapQuery };

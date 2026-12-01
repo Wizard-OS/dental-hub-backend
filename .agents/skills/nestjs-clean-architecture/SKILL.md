@@ -1,11 +1,19 @@
 ---
 name: nestjs-clean-architecture
-description: Apply strict four-layer Clean Architecture when adding features or new behavior to the Dental Hub Backend's NestJS modules.
+description: Apply cohesive NestJS modules and providers, adding architectural boundaries where they improve maintainability.
 ---
 
-# NestJS Clean Architecture for Dental Hub Backend
+# NestJS Architecture for Dental Hub Backend
 
-Use this skill for new features and new behavior in this NestJS, TypeScript, and TypeORM backend. Inspect the feature's current module, neighboring code, and tests first. Existing modules may use a simpler controller/service/repository arrangement; preserve their public contracts and do not migrate unrelated code as part of a focused change.
+## Default: feature modules and cohesive providers
+
+Use NestJS feature modules with injectable services and explicit exports. Services may inject TypeORM repositories through `@InjectRepository()` and register them with `TypeOrmModule.forFeature()`. Keep controllers focused on transport and workers focused on scheduling/lifecycle. Split services by domain responsibility, not arbitrary size. Avoid forwarding repository wrappers and generic base services.
+
+Export capabilities needed by consumers; register shared providers in their owning module rather than duplicating registrations. Use custom tokens at interchangeable integration boundaries. Prefer clearer ownership over circular dependencies. Preserve transactions, locks, retry and compensation ordering, HTTP contracts, and entity metadata during refactoring.
+
+The four-layer guidance below applies when a feature already uses those boundaries or a concrete workflow benefits from them. It is not mandatory for every feature. Preserve established layered code rather than flattening it for consistency.
+
+Inspect the feature's current module, neighboring code, and tests first. Preserve public contracts and keep changes scoped to responsibilities that need clarification.
 
 ## Layer boundaries
 

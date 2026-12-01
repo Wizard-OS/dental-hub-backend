@@ -21,11 +21,14 @@ import { MembershipEnrollment } from './entities/membership-enrollment.entity';
 import { MembershipPaymentMethod } from './entities/membership-payment-method.entity';
 import { MembershipSetupSession } from './entities/membership-setup-session.entity';
 import { MembershipCheckoutController } from './membership-checkout.controller';
+import { MembershipMaintenanceService } from './membership-maintenance.service';
 import { MembershipPaymentsController } from './membership-payments.controller';
 import { MembershipWorker } from './membership-worker.service';
 import { MembershipEmailProvider } from './notifications/membership-email.provider';
 import { MembershipRemindersService } from './notifications/membership-reminders.service';
 import { PayPalBillingProvider } from './providers/paypal-billing.provider';
+import { MembershipChargeProcessingService } from './vault/membership-charge-processing.service';
+import { MembershipEnrollmentService } from './vault/membership-enrollment.service';
 import { MembershipPaymentMethodsService } from './vault/membership-payment-methods.service';
 import { MembershipRenewalsService } from './vault/membership-renewals.service';
 import { PayPalVaultProvider } from './vault/paypal-vault.provider';
@@ -38,6 +41,9 @@ import { PayPalVaultProvider } from './vault/paypal-vault.provider';
     MembershipPaymentsController,
   ],
   providers: [
+    MembershipMaintenanceService,
+    MembershipEnrollmentService,
+    MembershipChargeProcessingService,
     BillingService,
     BillingCheckoutService,
     BillingSubscriptionService,

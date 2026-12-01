@@ -7,11 +7,20 @@ import { PatientProfessionalAssignment } from '../patient-assignments/entities/p
 import { Patient } from './entities/patient.entity';
 import { PatientsController } from './patients.controller';
 import { PatientsService } from './patients.service';
+import { PatientAccessQueries } from './services/patient-access.queries';
 import { PatientAccessService } from './services/patient-access.service';
+import { PatientContactRedactor } from './services/patient-contact.redactor';
+import { PatientPermissionsPolicy } from './services/patient-permissions.policy';
 
 @Module({
   controllers: [PatientsController],
-  providers: [PatientsService, PatientAccessService],
+  providers: [
+    PatientPermissionsPolicy,
+    PatientAccessQueries,
+    PatientContactRedactor,
+    PatientsService,
+    PatientAccessService,
+  ],
   imports: [
     TypeOrmModule.forFeature([
       Patient,
@@ -19,6 +28,6 @@ import { PatientAccessService } from './services/patient-access.service';
       PatientProfessionalAssignment,
     ]),
   ],
-  exports: [TypeOrmModule, PatientAccessService],
+  exports: [PatientAccessService],
 })
 export class PatientsModule {}

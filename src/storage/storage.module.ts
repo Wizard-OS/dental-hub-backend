@@ -17,7 +17,15 @@ import { UserStorageIntegration } from './entities/user-storage-integration.enti
 import { GoogleDriveIntegrationController } from './google-drive-integration.controller';
 import { GoogleDriveIntegrationService } from './google-drive-integration.service';
 import { GoogleTokenVerifier } from './infrastructure/google-identity-verifier';
+import { PersonalDriveChangeReconciler } from './infrastructure/personal-drive-change-reconciler';
+import { PersonalDriveClient } from './infrastructure/personal-drive-client';
+import { PersonalDriveConnections } from './infrastructure/personal-drive-connections';
+import { PersonalDriveFiles } from './infrastructure/personal-drive-files';
+import { PersonalDriveMigration } from './infrastructure/personal-drive-migration';
 import { PersonalDriveStorage } from './infrastructure/personal-drive-storage';
+import { PersonalDriveSynchronization } from './infrastructure/personal-drive-synchronization';
+import { PersonalDriveTransfers } from './infrastructure/personal-drive-transfers';
+import { PersonalDriveWatches } from './infrastructure/personal-drive-watches';
 import { PersonalDriveSyncWorker } from './personal-drive-sync-worker.service';
 import { GoogleDriveChangesController } from './presentation/google-drive-changes.controller';
 import { PersonalDriveController } from './presentation/personal-drive.controller';
@@ -25,10 +33,11 @@ import { GoogleDriveStorageProvider } from './providers/google-drive-storage.pro
 import { LocalStorageProvider } from './providers/local-storage.provider';
 import { StorageService } from './storage.service';
 import { StorageProviderRegistry } from './storage-provider-registry.service';
-import { TokenEncryptionService } from './token-encryption.service';
+import { TokenEncryptionModule } from './token-encryption.module';
 
 @Module({
   imports: [
+    TokenEncryptionModule,
     AuthModule,
     PatientsModule,
     TypeOrmModule.forFeature([
@@ -49,6 +58,14 @@ import { TokenEncryptionService } from './token-encryption.service';
     GoogleDriveChangesController,
   ],
   providers: [
+    PersonalDriveChangeReconciler,
+    PersonalDriveClient,
+    PersonalDriveConnections,
+    PersonalDriveFiles,
+    PersonalDriveTransfers,
+    PersonalDriveMigration,
+    PersonalDriveSynchronization,
+    PersonalDriveWatches,
     StorageService,
     GoogleTokenVerifier,
     PersonalDriveStorage,
@@ -62,15 +79,7 @@ import { TokenEncryptionService } from './token-encryption.service';
     GoogleDriveStorageProvider,
     StorageProviderRegistry,
     GoogleDriveIntegrationService,
-    TokenEncryptionService,
   ],
-  exports: [
-    PersonalDriveStorage,
-    StorageService,
-    GoogleDriveStorageProvider,
-    GoogleDriveIntegrationService,
-    TokenEncryptionService,
-    TypeOrmModule,
-  ],
+  exports: [StorageService],
 })
 export class StorageModule {}

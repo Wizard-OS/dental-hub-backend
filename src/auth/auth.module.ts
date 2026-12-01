@@ -20,6 +20,7 @@ import { ClinicScopeGuard } from './guards/clinic-scope.guard';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { UserRoleGuard } from './guards/user-role.guard';
 import { TypeOrmAuthSecurityTransactionAdapter } from './infrastructure/typeorm-auth-security-transaction.adapter';
+import { PasswordResetService } from './password-reset.service';
 import { PasswordHasherService } from './services/password-hasher.service';
 import { PasswordResetEmailProvider } from './services/password-reset-email.provider';
 import { PasswordResetOtpService } from './services/password-reset-otp.service';
@@ -29,6 +30,7 @@ import { JwtStrategy } from './strategies/jwt.strategy';
 @Module({
   controllers: [AuthController],
   providers: [
+    PasswordResetService,
     AuthService,
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     JwtStrategy,
