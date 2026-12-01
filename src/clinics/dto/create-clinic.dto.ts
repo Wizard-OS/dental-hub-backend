@@ -11,6 +11,8 @@ import {
 } from 'class-validator';
 import { i18nValidationMessage } from 'nestjs-i18n';
 
+import { IanaTimezone } from './iana-timezone.validator';
+
 export class CreateClinicDto {
   @ApiProperty({
     example: 'Dental Clinic Center',
@@ -58,6 +60,7 @@ export class CreateClinicDto {
   })
   @IsString({ message: i18nValidationMessage('validation.isString') })
   @IsOptional()
+  @IanaTimezone()
   timezone?: string;
 
   @ApiPropertyOptional({

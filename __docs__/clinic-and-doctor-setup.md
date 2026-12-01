@@ -4,6 +4,8 @@ Verified against the repository implementation on November 28, 2026. This guide 
 
 A clinic is the tenant. A doctor is a user account linked to that clinic through a `ClinicMembership` with role `odontologist` (or `specialist`). Registering an account does not create a clinic or assign a clinical role.
 
+The Flutter app now guides accounts without clinic access through creation or waiting for an administrator. See the [implemented screen reference](../../dental_hub_documentation/design/clinic-setup.md) for copy, navigation, screenshots, and recovery behavior (November 29, 2026).
+
 ## Before starting
 
 - Start the API using the [backend setup instructions](../README.md#configuración-rápida).
@@ -48,6 +50,8 @@ curl --request POST 'http://localhost:3000/api/clinics' \
 ```
 
 Only `name` is required (2–120 characters). Optional fields are `phone`, `email`, `address`, `logoUrl`, `timezone`, `countryCode`, `currency`, and `workingHoursJson`. `countryCode` must contain two letters and resolve through the country metadata service; when supplied, it fills country and calling-code metadata and the default currency. An explicit `currency` overrides that default. Set `timezone` explicitly for the clinic's location.
+
+When supplied on creation or update, `timezone` must be an IANA time-zone identifier supported by the API runtime, such as `America/Montevideo` or `Europe/Madrid`. Raw offsets such as `UTC-03:00` or `+03:00` and unknown identifiers return `400`. Use `GET /api/common/countries` for country names and default currencies; its country offsets are not IANA identifiers.
 
 This request requires authentication but no `x-clinic-id`: the clinic does not exist yet. The API creates the clinic and an active `owner` membership for the authenticated user in one transaction. It returns `201` with the clinic object; save its `id` as `<clinic-id>`.
 
